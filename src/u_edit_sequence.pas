@@ -24,7 +24,7 @@ unit u_edit_sequence;
 interface
 
 uses shellapi,clipbrd,seq, ComCtrls, Menus, Controls, StdCtrls, Classes,
-  Windows, Messages, SysUtils, Graphics,  Forms, Dialogs, RxRichEd, ToolWin;
+  Windows, Messages, SysUtils, Graphics,  Forms, Dialogs, ToolWin;
    type
   Tedit_seq = class(TForm)
     MainMenu1: TMainMenu;
@@ -38,7 +38,7 @@ uses shellapi,clipbrd,seq, ComCtrls, Menus, Controls, StdCtrls, Classes,
     fromclipboard1: TMenuItem;
     Cancel1: TMenuItem;
     N1: TMenuItem;
-    seqed2: TRxRichEdit;
+    seqed2: TRichEdit;
     Help1: TMenuItem;
     N2: TMenuItem;
     Gotoposition1: TMenuItem;
@@ -72,7 +72,7 @@ var edit_seq: Tedit_seq;
 
 implementation
 
-uses u_annhyb,u_biotools, u_options;
+uses u_richtext, u_annhyb,u_biotools, u_options;
 
 {$R *.DFM}
 
@@ -156,6 +156,7 @@ end;
 
 procedure Tedit_seq.FormActivate(Sender: TObject);
 begin
+SetAutoWordSelection(seqed2, False);
 seq2:=clearseq(seqed2.text);
 seqed2.setfocus;
 seqed2SelectionChange(nil);

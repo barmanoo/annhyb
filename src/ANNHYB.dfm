@@ -991,18 +991,19 @@ object frmMain: TfrmMain
         WordWrap = False
         OnEnter = mmHeaderEnter
       end
-      object rxgcgseq: TRxRichEdit
+      object rxgcgseq: TRichEdit
         Left = 0
         Top = 207
         Width = 603
         Height = 266
         Align = alClient
+        EnableURLs = True
         PopupMenu = pmGCG
         ReadOnly = True
+        ScrollBars = ssBoth
         TabOrder = 1
-        WordSelection = False
         WordWrap = False
-        OnEnter = RxRichEdit1Enter
+        OnEnter = RichEditEnter
         OnSelectionChange = rxgcgseqSelectionChange
       end
       object lvAnnotations: TListView
@@ -1205,12 +1206,13 @@ object frmMain: TfrmMain
         Cursor = crHSplit
         OnMoved = Splitter2Moved
       end
-      object reName: TRxRichEdit
+      object reName: TRichEdit
         Left = 0
         Top = 0
         Width = 81
         Height = 473
         Align = alLeft
+        EnableURLs = True
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
         Font.Height = -13
@@ -1221,13 +1223,15 @@ object frmMain: TfrmMain
         ScrollBars = ssNone
         TabOrder = 0
         WordWrap = False
+        OnEnter = RichEditEnter
       end
-      object re: TRxRichEdit
+      object re: TRichEdit
         Left = 87
         Top = 0
         Width = 516
         Height = 473
         Align = alClient
+        EnableURLs = True
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
         Font.Height = -13
@@ -1238,8 +1242,8 @@ object frmMain: TfrmMain
         ReadOnly = True
         ScrollBars = ssNone
         TabOrder = 1
-        WordSelection = False
         WordWrap = False
+        OnEnter = RichEditEnter
       end
       object sbv: TScrollBar
         Left = 587

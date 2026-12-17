@@ -37,7 +37,8 @@ function xytopos(x,y:integer):integer;
 function featuresExtr(s:string):Tfeature;
 function featuresToSl(s:string):tstringlist;
 function wordextr(s:string;c:char;b:integer):string;
-function rev_(c:char):char;
+function rev_(c: Char): Char; overload;
+function rev_(c: AnsiChar): AnsiChar; overload;
 function revcompseq(s:shortstring):shortstring;
 function compseq(s:shortstring):shortstring;
 function group(seq:shortstring):shortstring;
@@ -52,8 +53,8 @@ function long_seq_melting(salt,gc,fa:double;seq_len:integer):shortstring;
 
 const validbase=['A','C','G','T','U','Y','R','W','S','K','M','B','D','H','V','N'];
       max_degen:int64=16384;
-      base:shortstring='ACGTX';
-      iupac:shortstring='ACMGRSVTWYHKDBN';
+      base: string = 'ACGTX';
+      iupac: string = 'ACMGRSVTWYHKDBN';
       CRLF:shortstring=#13#10;
       LF:char=#10;
       color_rsf:array[0..15] of Tcolor=(clBlack,clMaroon,clgreen,clolive,clnavy,clpurple,clteal,clgray,clSilver,clred,cllime,clyellow,clblue,clfuchsia,claqua,clwhite);
@@ -82,14 +83,14 @@ uses math,sysutils;
 
 function strtofloat2(s:shortstring):extended;
 begin
-decimalseparator:='.';
+FormatSettings.DecimalSeparator := '.';
 strtofloat2:=strtofloat(s);
 end;
 
 function floattostr2(e:extended):shortstring;
 //var s:shortstring;
 begin
-decimalseparator:='.';
+FormatSettings.DecimalSeparator := '.';
 //str(e:0:32,s);
 floattostr2:=floattostr(e);
 end;
@@ -182,7 +183,12 @@ else
    end;
 end; //wordextr
 
-function rev_(c:char):char;
+function rev_(c: AnsiChar): AnsiChar;
+begin
+  Result := AnsiChar(rev_(Char(c)));
+end;
+
+function rev_(c: Char): Char;
 var crev:char;
 begin
 case c of 'a':crev:='t';                'A':crev:='T';

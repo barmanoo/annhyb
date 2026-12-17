@@ -97,4 +97,5 @@ J. Biol. Chem., 254:4876-83 (1979)
 
 
 AnnHyb was compiled with Borland® Delphi® for Microsoft® Windows™ (Version 10.0.2288.42451)
-In order to compile sources you must install the RX library v. 2.75 or sup for Delphi 
+
+This branch targets Delphi 13 Florence Community Edition. Open `src/annhyb.dpr` in the 32-bit IDE and build for Windows 32-bit. The controls use the standard VCL. The project also uses Indy and the XML units supplied with Delphi.

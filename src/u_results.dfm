@@ -17,13 +17,13 @@ object frmResults: TfrmResults
   OnShow = FormShow
   PixelsPerInch = 96
   TextHeight = 13
-  object RxResults: TRxRichEdit
+  object RxResults: TRichEdit
     Left = 0
     Top = 0
     Width = 509
     Height = 285
     Align = alClient
-    AutoURLDetect = False
+    EnableURLs = False
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
     Font.Height = -13
@@ -31,6 +31,7 @@ object frmResults: TfrmResults
     Font.Style = []
     ParentFont = False
     ReadOnly = True
+    ScrollBars = ssBoth
     TabOrder = 0
     WordWrap = False
   end

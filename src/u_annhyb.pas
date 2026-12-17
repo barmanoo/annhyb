@@ -31,12 +31,12 @@ unit u_annhyb;
 interface
 
 uses u_results,u_translate,u_codon_usage,util,u_export_seq,save_load_xml,u_save_load_rsf,u_biotools,mmsystem,math,seq,inifiles,
-     local_alignment,strutils,shellapi,printers,u_dimerloop,u_info,
+     local_alignment,strutils,shellapi,printers,u_dimerloop,
      u_aboutbox,SysUtils, WinTypes, WinProcs, Messages, Classes,
      Graphics, Controls,forms, Dialogs, StdCtrls, Menus, Buttons, ComCtrls,
      OleCtrls,ScktComp, ExtCtrls, CheckLst,clipbrd, ColorGrd, ImgList,
      IdBaseComponent,IdComponent, IdTCPConnection, IdTCPClient,
-     IdHTTP, IdException, RxRichEd, xmldom,XMLIntf, msxmldom, XMLDoc,
+     IdHTTP, IdException, xmldom,XMLIntf, msxmldom, XMLDoc,
      dateutils, ToolWin,filectrl,ShlObj;
 
 const version_date='April 14, 2012';
@@ -159,7 +159,7 @@ type TfrmMain = class(TForm)
     N1: TMenuItem;
     mi_EditSequence: TMenuItem;
     Splitter3: TSplitter;
-    rxgcgseq: TRxRichEdit;
+    rxgcgseq: TRichEdit;
     N27: TMenuItem;
     mi_tv_Moveup: TMenuItem;
     mi_tv_Movedown: TMenuItem;
@@ -209,8 +209,8 @@ type TfrmMain = class(TForm)
     pm_oligolist: TPopupMenu;
     Printoligolist2: TMenuItem;
     tabMA: TTabSheet;
-    reName: TRxRichEdit;
-    re: TRxRichEdit;
+    reName: TRichEdit;
+    re: TRichEdit;
     sbv: TScrollBar;
     sbh: TScrollBar;
     mi_MA: TMenuItem;
@@ -470,12 +470,11 @@ type TfrmMain = class(TForm)
     procedure tvChanging(Sender: TObject; Node: TTreeNode;
       var AllowChange: Boolean);
     procedure Rxgcgseq2SelectionChange(Sender: TObject);
-    procedure RxgcgseqEnter(Sender: TObject);
     procedure mmHeaderEnter(Sender: TObject);
     procedure ed_seq_nameEnter(Sender: TObject);
     procedure mi_cutClick(Sender: TObject);
     procedure rxgcgseqSelectionChange(Sender: TObject);
-    procedure RxRichEdit1Enter(Sender: TObject);
+    procedure RichEditEnter(Sender: TObject);
     procedure mi_tv_MovedownClick(Sender: TObject);
     procedure mi_tv_MoveupClick(Sender: TObject);
     procedure Selectsubsequence1Click(Sender: TObject);
@@ -537,10 +536,6 @@ type TfrmMain = class(TForm)
     procedure tvEdited(Sender: TObject; Node: TTreeNode; var S: String);
     procedure mi_cleanMAClick(Sender: TObject);
     procedure Removesequence1Click(Sender: TObject);
-    procedure rxgcgseqMouseDown(Sender: TObject; Button: TMouseButton;
-      Shift: TShiftState; X, Y: Integer);
-    procedure reNameMouseDown(Sender: TObject; Button: TMouseButton;
-      Shift: TShiftState; X, Y: Integer);
     procedure ed_seq_nameKeyPress(Sender: TObject; var Key: Char);
     procedure Panel2MouseDown(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
@@ -580,7 +575,7 @@ type TfrmMain = class(TForm)
     procedure Removesequencesfrommultialignment1Click(Sender: TObject);
     procedure ConvertselectedsequencetpUPPERcase1Click(Sender: TObject);
     procedure IdHTTP1Work(ASender: TObject; AWorkMode: TWorkMode;
-      AWorkCount: Integer);
+      AWorkCount: Int64);
     procedure lbTmAlgoDblClick(Sender: TObject);
     procedure Button1Click(Sender: TObject);
     procedure Exportconsensussequence1Click(Sender: TObject);
@@ -708,7 +703,7 @@ var l,nb_degen:integer;
 
 implementation
 
-uses u_options, u_progress, u_retrieve, u_translationparameters, u_RestrEnzSelect, u_stringsearch, u_reversecomplement,
+uses u_richtext, u_options, u_progress, u_retrieve, u_translationparameters, u_RestrEnzSelect, u_stringsearch, u_reversecomplement,
   u_multialigncleaner, u_confirmfile, u_features, u_sequenceattributes, u_findorf, u_edit_sequence, u_new,
   U_re, u_seqselect, U_sequence_melting, uprintsequence, u_search, Unit1,
   u_oligonotes, u_projectinformation, u_update, u_exportSequences, u_ma_edit,
@@ -728,7 +723,7 @@ frmMain.flagworkspacechanged:=false;
 //showmessage('non changé '+s);
 end;
 
-procedure RX_BUG(frm:TfrmResults);
+procedure NormalizeResultLines(frm:TfrmResults);
 var i:integer;
 begin
 with frm do
@@ -1917,12 +1912,12 @@ if ActiveControl is TMemo then
     clipboard.astext:=TMemo(ActiveControl).seltext;
 //    can_paste(true);
     end;
-if ActiveControl is TRXRichEdit then
+if ActiveControl is TRichEdit then
     begin
     if (activecontrol<>rxgcgseq) or (MessageDlg('Copy only nucleotides?',mtConfirmation,[mbYes,mbNo],0)=mrNo) then
-        clipboard.astext:=TRXRichEdit(ActiveControl).seltext
+        clipboard.astext:=TRichEdit(ActiveControl).seltext
     else
-        clipboard.astext:=clearseq(TRXRichEdit(ActiveControl).seltext);
+        clipboard.astext:=clearseq(TRichEdit(ActiveControl).seltext);
 //    can_paste(true);
     end;
 (*
@@ -1941,10 +1936,10 @@ for i:=ComponentCount-1 downto 0 do
           clipboard.astext:=(components[i] as TMemo).seltext;
           can_paste(true);
           end;
-    if Components[I] is TRXRichEdit then
-       if (components[i] as TRXRichEdit).Focused then
+    if Components[I] is TRichEdit then
+       if (components[i] as TRichEdit).Focused then
           begin
-          clipboard.astext:=clearseq((components[i] as TRXRichEdit).seltext);
+          clipboard.astext:=clearseq((components[i] as TRichEdit).seltext);
           can_paste(true);
           end;
     end;
@@ -2170,7 +2165,7 @@ with dynform do
         if (tv.Items[i].imageindex=c_oligo) and (pos('**'+ansiuppercase(tv.Items[i].text)+'**',seqListe)<>0) then
             write_single_oligo(tv.items[i],dynform);
 
-    RX_BUG(dynform);
+    NormalizeResultLines(dynform);
 
     show;
     end;
@@ -2197,20 +2192,6 @@ repeat
 until (not flag_nom_deja_utilise2) or (r=mrCancel);
 result:=flag_nom_deja_utilise2;
 end; //check oligo name
-
-function sauvertf:string;     //sauve code RTF ds string
-var ms:tmemorystream;
-    s:string;
-begin
-frmMain.rxgcgseq.PlainText:=false;
-ms:=tmemorystream.create;
-frmMain.rxgcgseq.Lines.savetostream(ms);
-setlength(s,ms.size);
-ms.Position:=0;
-ms.ReadBuffer(pointer(s)^,ms.size);
-ms.Free;
-result:=s;
-end;
 
 function TfrmMain.check_seq_name(var name:shortstring):boolean;
 var i,r:integer;
@@ -2284,7 +2265,7 @@ ListMASortInc:=true;
 flag_show_oligoNotes:=false;
 flagClose:=false;
 Application.OnHint:=DisplayHint;
-decimalseparator:='.';
+FormatSettings.DecimalSeparator := '.';
 flagUpdateRE:=true; //active mise à jour gcgseq
 profile_dir:=folder_path(CSIDL_PROFILE)+'\';
 program_dir:=ExtractFilePath(Application.ExeName);
@@ -2714,7 +2695,7 @@ for i:=0 to mListSeq.lines.count-1 do
            begin
            if (rb_oneSeqOneFile.checked) then
                begin
-               assignfile(fichier,de.Text+'\'+seq+'.txt');
+               AssignFile(fichier, IncludeTrailingPathDelimiter(de.Text) + seq + '.txt');
                rewrite(fichier);
                for zz:=0 to seq2.count-1 do
                    writeln(fichier,seq2[zz]);
@@ -2809,7 +2790,7 @@ delete(s,1,1); //efface visu
 oligoF.nomseq:=copy(s,1,pos(sepchar,s)-1); //extract. nom seq
 delete(s,1,pos(sepchar,s));
 //sense
-oligoF.sense:=s[1];
+oligoF.sense := Char(s[1]);
 delete(s,1,pos(sepchar,s));
 //init
 oligoF.init:=strtoint(copy(s,1,pos(sepchar,s)-1));
@@ -2912,22 +2893,10 @@ with frmMain do
     rxgcgseq.lines.EndUpdate;
     flagselect:=true;
     flagUpdateRE:=true;
-    pSq(tv.Selected.Data)^.seqrtf:=sauvertf; //save only if modified
+    pSq(tv.Selected.Data)^.seqrtf := SaveRichText(frmMain.rxgcgseq); //save only if modified
     pSq(tv.Selected.Data)^.flag_f_ok:=true;
     end;
 end;    //paint annotations
-
-procedure chargertf(s:string);
-var ms:tmemorystream;
-begin
-ms:=tmemorystream.create;
-ms.WriteBuffer(pointer(s)^,length(s));
-ms.Position:=0;
-frmMain.rxgcgseq.Lines.beginupdate;
-frmMain.rxgcgseq.Lines.LoadFromStream(ms);
-frmMain.rxgcgseq.Lines.endupdate;
-ms.Free;
-end;
 
 procedure TfrmMain.mi_OpenSequenceClick(Sender: TObject);
 label ouvre_fichier;
@@ -3372,7 +3341,7 @@ while k<selectedenz.count do
               begin
               compt:=0;
               for j:=1 to length(s1) do
-                  if (sl[i-1+j]=s1[j]) or (pos(sl[i-1+j],code[ord(s1[j])-64])<>0) then
+                  if (sl[i-1+j] = Char(s1[j])) or (pos(sl[i-1+j],code[ord(s1[j])-64])<>0) then
                      inc(compt)
                   else
                       break;
@@ -4378,9 +4347,9 @@ for i:=ComponentCount-1 downto 0 do
     if Components[I] is TMemo then
        if (components[i] as TMemo).Focused then
           (components[i] as TMemo).selectall;
-    if Components[I] is TRXRichEdit then
-       if (components[i] as TRXRichEdit).Focused then
-          (components[i] as TRXRichEdit).selectall;
+    if Components[I] is TRichEdit then
+       if (components[i] as TRichEdit).Focused then
+          (components[i] as TRichEdit).selectall;
     end;
 end;
 
@@ -4475,7 +4444,7 @@ with frmFeatures do
                       lvAnnotations.items[i].caption,
                       lvAnnotations.items[i].subitems.strings[2]);
 
-   pSq(tv.Selected.Data)^.seqrtf:=sauvertf;
+   pSq(tv.Selected.Data)^.seqrtf := SaveRichText(frmMain.rxgcgseq);
    pSq(tv.Selected.Data)^.flag_f_ok:=true;
    end;//with frmFeatures
 end;
@@ -4788,17 +4757,17 @@ if fd.Execute then
    rxgcgseq.font:=fd.font;
 end;
 
-function RE_GetLastVisibleLine(RichEdit: TRXRichEdit): Integer;
+function RE_GetLastVisibleLine(RichEdit: TRichEdit): Integer;
 const
   EM_EXLINEFROMCHAR = WM_USER + 54;
 var
   r: TRect;
   i: Integer;
 begin
-  RichEdit.Perform(EM_GETRECT, 0, Longint(@r));
+  RichEdit.Perform(EM_GETRECT, 0, LPARAM(@r));
   r.Left := r.Left + 1;
   r.Top  := r.Bottom - 2;
-  i := RichEdit.Perform(EM_CHARFROMPOS, 0, Integer(@r.topleft));
+  i := RichEdit.Perform(EM_CHARFROMPOS, 0, LPARAM(@r.topleft));
   Result := RichEdit.Perform(EM_EXLINEFROMCHAR, 0, i);
 end;
 
@@ -5103,7 +5072,7 @@ if node.imageindex=c_sequence then
     save_cursor:=screen.cursor;
     Screen.Cursor:=crHourGlass;
     affiche_header;
-    chargertf(pSq(tv.Selected.Data)^.seqrtf);
+    LoadRichText(rxgcgseq, pSq(tv.Selected.Data)^.seqrtf);
     affiche_features;
 
     pc.ActivePage:=seqtab;
@@ -5954,7 +5923,7 @@ dynform.rxresults.clear;
 
 view_alignment(lvAlign.Selected,dynform);
 
-RX_BUG(dynform);
+NormalizeResultLines(dynform);
 
 dynform.caption:='Alignment of '+tv.selected.text+' on '+lvAlign.selected.caption;
 dynform.show;
@@ -6351,7 +6320,6 @@ format_gcg(pSq(tv.Selected.Data)^.seqrtf,1);
 rxgcgseq.Text:=pSq(tv.Selected.Data)^.seqrtf;
 affiche_header;
 affiche_features;
-//pSq(tv.Selected.Data)^.seqrtf:=sauvertf;
 //pSq(tv.Selected.Data)^.flag_f_ok:=true;
 end;
 
@@ -6413,12 +6381,6 @@ if (tv.selected<>nil) and (tv.Selected.imageindex=c_sequence) then
     end;
 end;
 
-procedure TfrmMain.RxgcgseqEnter(Sender: TObject);
-begin
-//can_paste(false);
-mi_cut.Enabled:=false;
-end;
-
 procedure TfrmMain.mmHeaderEnter(Sender: TObject);
 begin
 //can_paste(clipboard.HasFormat(CF_TEXT));
@@ -6475,13 +6437,13 @@ if ActiveControl is TMemo then
     TMemo(ActiveControl).cuttoclipboard;
 //    can_paste(true);
     end;
-if ActiveControl is TRXRichEdit then
+if ActiveControl is TRichEdit then
     begin
     showmessage('function not yet implemented...');
 (*    if (activecontrol<>rxgcgseq) or (MessageDlg('Copy only nucleotides?',mtConfirmation,[mbYes,mbNo],0)=mrNo) then
-        clipboard.astext:=TRXRichEdit(ActiveControl).seltext
+        clipboard.astext:=TRichEdit(ActiveControl).seltext
     else
-        clipboard.astext:=clearseq(TRXRichEdit(ActiveControl).seltext);
+        clipboard.astext:=clearseq(TRichEdit(ActiveControl).seltext);
     can_paste(true);
 *)
     end;
@@ -6574,10 +6536,11 @@ else if (pos2-pos_>50) then  //seq longer than 50 nt
 
 end;
 
-procedure TfrmMain.RxRichEdit1Enter(Sender: TObject);
+procedure TfrmMain.RichEditEnter(Sender: TObject);
 begin
-//can_paste(false);
-mi_cut.Enabled:=false;
+  SetAutoWordSelection(TRichEdit(Sender), Sender = reName);
+  if Sender = rxgcgseq then
+    mi_cut.Enabled := False;
 end;
 
 procedure TfrmMain.mi_tv_MovedownClick(Sender: TObject);
@@ -6983,7 +6946,7 @@ with frmFeatures do
                       lvAnnotations.items[i].subitems.strings[2]);
 
 
-   pSq(tv.Selected.Data)^.seqrtf:=sauvertf;
+   pSq(tv.Selected.Data)^.seqrtf := SaveRichText(frmMain.rxgcgseq);
    pSq(tv.Selected.Data)^.flag_f_ok:=true;
    end;
 
@@ -7547,7 +7510,7 @@ with dynform do
                          fs(floattostr2(pTo(tv.Items[i].Data)^.conc/1e-9),5)+
                          ss2);
             end;
-    RX_BUG(dynform);
+    NormalizeResultLines(dynform);
     show;
     end;//with dynform
 end; //export oligo list
@@ -8320,7 +8283,7 @@ with frmMultiAlignCleaner do
        compt:=nil;
    end; //with
 
-RX_BUG(dynform);
+NormalizeResultLines(dynform);
 
 screen.cursor:=memcursor;
 dynform.show;
@@ -8344,28 +8307,6 @@ pAl(tv.selected.data)^.seql.delete(sendmessage(reName.Handle,em_linefromchar,reN
 affiche_al;
 *)
 end; //remove seq from MA
-
-procedure TfrmMain.rxgcgseqMouseDown(Sender: TObject; Button: TMouseButton;
-  Shift: TShiftState; X, Y: Integer);
-begin
-//popup menu activation due to a bug in RXRichEdit component
-if button=mbRight then
-   begin
-   getcursorpos(pt);
-   pmGCG.Popup(pt.x,pt.y);
-   end;
-end;
-
-procedure TfrmMain.reNameMouseDown(Sender: TObject; Button: TMouseButton;
-  Shift: TShiftState; X, Y: Integer);
-begin
-//popup menu activation due to a bug in RXRichEdit component
-if button=mbRight then
-   begin
-   getcursorpos(pt);
-   pm_reName.Popup(pt.x,pt.y);
-   end;
-end;
 
 procedure TfrmMain.ed_seq_nameKeyPress(Sender: TObject; var Key: Char);
 begin
@@ -8506,7 +8447,7 @@ for i:=0 to lvAlign.items.count-1 do
     dynform.rxresults.lines.add('****');
     end; //for i
 
-RX_BUG(dynform);
+NormalizeResultLines(dynform);
 dynform.caption:='Alignments';
 dynform.show;
 end;
@@ -8555,9 +8496,9 @@ for i:=ComponentCount-1 downto 0 do
     if Components[I] is TMemo then
        if (components[i] as TMemo).Focused then
           s:=(components[i] as TMemo).seltext;
-    if Components[I] is TRXRichEdit then
-       if (components[i] as TRXRichEdit).Focused then
-          s:=clearseq((components[i] as TRXRichEdit).seltext);
+    if Components[I] is TRichEdit then
+       if (components[i] as TRichEdit).Focused then
+          s:=clearseq((components[i] as TRichEdit).seltext);
     end;
 
 if s='' then
@@ -8855,7 +8796,7 @@ rxgcgseq.sellength:=mem_sellength;
 end;
 
 procedure TfrmMain.IdHTTP1Work(ASender: TObject; AWorkMode: TWorkMode;
-  AWorkCount: Integer);
+  AWorkCount: Int64);
 begin
 application.ProcessMessages;
 end;

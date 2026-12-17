@@ -1099,13 +1099,13 @@ object frmMain: TfrmMain
         OnEnter = mmHeaderEnter
         ExplicitWidth = 768
       end
-      object rxgcgseq: TRxRichEdit
+      object rxgcgseq: TRichEdit
         Left = 0
         Top = 305
         Width = 612
         Height = 155
-        DrawEndPage = False
         Align = alClient
+        EnableURLs = True
         Font.Charset = ANSI_CHARSET
         Font.Color = clBlack
         Font.Height = -12
@@ -1115,11 +1115,10 @@ object frmMain: TfrmMain
         ParentFont = False
         PopupMenu = pmGCG
         ReadOnly = True
+        ScrollBars = ssBoth
         TabOrder = 1
-        WordSelection = False
         WordWrap = False
-        OnEnter = RxRichEdit1Enter
-        OnMouseDown = rxgcgseqMouseDown
+        OnEnter = RichEditEnter
         OnSelectionChange = rxgcgseqSelectionChange
         ExplicitWidth = 768
         ExplicitHeight = 284
@@ -1370,13 +1369,13 @@ object frmMain: TfrmMain
         Align = alTop
         ExplicitWidth = 801
       end
-      object reName: TRxRichEdit
+      object reName: TRichEdit
         Left = 0
         Top = 60
         Width = 97
         Height = 400
-        DrawEndPage = False
         Align = alLeft
+        EnableURLs = True
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
         Font.Height = -13
@@ -1391,16 +1390,16 @@ object frmMain: TfrmMain
         ScrollBars = ssNone
         TabOrder = 0
         WordWrap = False
-        OnMouseDown = reNameMouseDown
+        OnEnter = RichEditEnter
         ExplicitHeight = 529
       end
-      object re: TRxRichEdit
+      object re: TRichEdit
         Left = 99
         Top = 60
         Width = 513
         Height = 400
-        DrawEndPage = False
         Align = alClient
+        EnableURLs = True
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
         Font.Height = -13
@@ -1411,8 +1410,8 @@ object frmMain: TfrmMain
         ReadOnly = True
         ScrollBars = ssNone
         TabOrder = 1
-        WordSelection = False
         WordWrap = False
+        OnEnter = RichEditEnter
         ExplicitWidth = 669
         ExplicitHeight = 529
       end

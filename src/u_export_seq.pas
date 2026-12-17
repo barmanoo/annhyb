@@ -27,53 +27,80 @@ uses dialogs,seq,forms,u_results;
 procedure export_seq(nf:string;seq2save:T_sq;fmt:integer;flagAppend:boolean);
 
 implementation
-uses u_annhyb,sysutils,u_confirmfile,controls,u_biotools,classes,graphics,windows;
+uses u_annhyb, u_richtext, SysUtils, u_confirmfile, u_biotools, Graphics, Windows, Controls, ComCtrls, System.NetEncoding;
 
 function TColorToHex(Color:TColor):string;
 begin
 Result:=IntToHex(GetRValue(Color),2)+IntToHex(GetGValue(Color),2)+IntToHex(GetBValue(Color),2);
 end;
 
-procedure export_seq(nf:string;seq2save:T_sq;fmt:integer;flagAppend:boolean);
-var i,j,k,ii,_init,_end:integer;
-     fichier:textfile;
-     s:string;
-     sl1,sl2,sl:tstringlist;
-     flagfirst:boolean;
-     ms:tmemorystream;
-     memcolor:tcolor;
-     c:char;
-
+procedure WriteHighlightedText(var OutputFile: TextFile; Editor: TRichEdit);
+var
+  Index, TextLength: Integer;
+  Background, PreviousColor: TColor;
+  Selected: string;
 begin
-if nf<>'' then
+  Editor.SelectAll;
+  TextLength := Editor.SelLength;
+  PreviousColor := clWindow;
+  for Index := 0 to TextLength - 1 do
+  begin
+    Editor.SelStart := Index;
+    Editor.SelLength := 1;
+    Selected := Editor.SelText;
+    if Selected = '' then
+      Continue;
+
+    Background := Editor.SelAttributes.BackColor;
+    if Background <> PreviousColor then
     begin
-    assignfile(fichier,nf);
-    if flagAppend then
-        begin
-        if fileexists(nf) then
-           append(fichier)
-        else
-           rewrite(fichier);
-        end
-    else
-    if fileexists(nf) then
-        begin
-        //no concatenation with older file
-        frmConfirmFile.lbMessage.caption:='The file '+nf+' already exists!';
-        frmConfirmFile.btAppend.visible:=false;
-        frmConfirmFile.showmodal;
-        frmConfirmFile.btAppend.visible:=true;
-        if frmConfirmFile.modalresult=mrNo then
-            append(fichier);
-        if frmConfirmFile.modalresult=mrCancel then
-            exit;
-        if frmConfirmFile.modalresult=mrYes then
-            rewrite(fichier);
-        end
-    else
-        rewrite(fichier);
+      if PreviousColor <> clWindow then
+        Write(OutputFile, '</span>');
+      if Background <> clWindow then
+        Write(OutputFile, '<span style="color:#', TColorToHex(frmMain.foreground_color(Background)),
+          '; background:#', TColorToHex(Background), ';">');
+      PreviousColor := Background;
     end;
-with frmMain do
+    if Selected[1] = #13 then
+      WriteLn(OutputFile)
+    else
+      Write(OutputFile, TNetEncoding.HTML.Encode(Selected));
+  end;
+  if PreviousColor <> clWindow then
+    Write(OutputFile, '</span>');
+end;
+
+procedure export_seq(nf:string;seq2save:T_sq;fmt:integer;flagAppend:boolean);
+var
+  i, j: Integer;
+  fichier: TextFile;
+  s: string;
+  Preview: TfrmResults;
+begin
+  if nf = '' then
+    Exit;
+  AssignFile(fichier, nf);
+  if FileExists(nf) and not flagAppend then
+  begin
+    frmConfirmFile.lbMessage.Caption := 'The file ' + nf + ' already exists!';
+    frmConfirmFile.btAppend.Visible := False;
+    try
+      case frmConfirmFile.ShowModal of
+        mrYes: flagAppend := False;
+        mrNo: flagAppend := True;
+      else
+        Exit;
+      end;
+    finally
+      frmConfirmFile.btAppend.Visible := True;
+    end;
+  end;
+  if flagAppend and FileExists(nf) then
+    Append(fichier)
+  else
+    Rewrite(fichier);
+  try
+    with frmMain do
     begin
     //RSF
     if fmt=0 then
@@ -240,80 +267,48 @@ with frmMain do
       writeln(fichier,'//');
       end;
     //RTF
-    if fmt=5 then
+    if fmt = 5 then
+    begin
+      SetTextCodePage(fichier, RtfByteCodePage);
+      if Copy(seq2save.seqrtf, 1, 5) = '{\rtf' then
+        WriteLn(fichier, seq2save.seqrtf)
+      else
       begin
-      writeln(fichier,seq2save.seqrtf);
+        Preview := TfrmResults.Create(nil);
+        try
+          LoadRichText(Preview.RxResults, seq2save.seqrtf);
+          WriteLn(fichier, SaveRichText(Preview.RxResults));
+        finally
+          Preview.Free;
+        end;
       end;
+    end;
     //HTML
-    if fmt=6 then
-        begin
-        writeln(fichier,s);
-        //writeln(fichier,'<!doctype html public "-//W3C//DTD HTML 4.0 Transitional//EN">');
-        writeln(fichier,'<html><head><title>'+seq2save.name+'</title>');
-        writeln(fichier,'<meta name="Generator" content="AnnHyb">');
-        writeln(fichier,'<meta name="Author" content="'+seq2save.creator+'">');
-        writeln(fichier,'<meta name="Description" content="'+seq2save.descrip+'">');
-        writeln(fichier,'<style>');
-        writeln(fichier,'.normal {color:black; background:white;}');
-        writeln(fichier,'</style>');
-        writeln(fichier,'</head><body>');
-        writeln(fichier,'<pre>');
-        writeln(fichier,'Name: '+'<b>'+seq2save.name+'</b><br>');
-        writeln(fichier,'Description: '+seq2save.descrip+'<br><br>');
-
-        //paint sequence with annotations in dynform
-        s:=seq2save.seqrtf;
-        ms:=tmemorystream.create;
-        ms.WriteBuffer(pointer(s)^,length(s));
-        ms.Position:=0;
-        dynform:=TfrmResults.Create(application);
-        dynform.rxResults.clear;
-        dynform.rxResults.Lines.LoadFromStream(ms);
-        dynform.Repaint;
-        ms.Free;
-        dynform.rxResults.selstart:=0;
-        dynform.rxResults.sellength:=0;
-
-        _init:=dynform.rxResults.selstart;
-        dynform.rxResults.selectall;
-        _end:=length(dynform.rxResults.seltext);
-        memcolor:=-16777211;
-        for ii:=_init to _init+_end-1 do
-               begin
-               dynform.rxResults.selstart:=ii;
-               dynform.rxResults.sellength:=1;
-               c:=dynform.rxResults.seltext[1];
-               if dynform.rxResults.selAttributes.backcolor=memcolor then
-                   begin
-                   write(fichier,c);
-                   if c=#13 then
-                      writeln(fichier,'<br>');
-                   end
-               else
-                   begin
-                   write(fichier,'</span>');
-                   if dynform.rxResults.selAttributes.backcolor=-16777211 then
-                        write(fichier,'<span class="normal">')
-                   else
-                        begin
-                        write(fichier,'<span style="color:#'+TColorToHex(frmMain.foreground_color(dynform.rxResults.selAttributes.backcolor))+'; background:#'+TColorToHex(dynform.rxResults.selAttributes.backcolor)+';">');
-                        end;
-
-                   write(fichier,c);
-                   if c=#13 then
-                      writeln(fichier,'<br>');
-                   end;
-               memcolor:=dynform.rxResults.selAttributes.backcolor;
-               end;
-
-       writeln(fichier,'</pre></body></html>');
-       end;
-       sl.Free;
-       flush(fichier);
-       closefile(fichier);
-       end;//with
+    if fmt = 6 then
+    begin
+      SetTextCodePage(fichier, CP_UTF8);
+      WriteLn(fichier, '<html><head><meta charset="utf-8"><title>',
+        TNetEncoding.HTML.Encode(seq2save.name), '</title>');
+      WriteLn(fichier, '<meta name="Generator" content="AnnHyb">');
+      WriteLn(fichier, '<meta name="Author" content="', TNetEncoding.HTML.Encode(seq2save.creator), '">');
+      WriteLn(fichier, '<meta name="Description" content="', TNetEncoding.HTML.Encode(seq2save.descrip), '">');
+      WriteLn(fichier, '</head><body>');
+      WriteLn(fichier, '<pre>');
+      WriteLn(fichier, 'Name: <b>', TNetEncoding.HTML.Encode(seq2save.name), '</b><br>');
+      WriteLn(fichier, 'Description: ', TNetEncoding.HTML.Encode(seq2save.descrip), '<br><br>');
+      Preview := TfrmResults.Create(nil);
+      try
+        LoadRichText(Preview.RxResults, seq2save.seqrtf);
+        WriteHighlightedText(fichier, Preview.RxResults);
+      finally
+        Preview.Free;
+      end;
+      WriteLn(fichier, '</pre></body></html>');
+    end;
+    end;
+  finally
+    CloseFile(fichier);
+  end;
 end;
-
-
 
 end.

@@ -26,6 +26,7 @@ uses
   dialogs,
   Forms,
   u_annhyb in 'u_annhyb.pas' {frmMain},
+  u_richtext in 'u_richtext.pas',
   u_aboutbox in 'u_aboutbox.pas' {frmAboutBox},
   u_options in 'u_options.pas' {frmPreferences},
   u_dimerloop in 'u_dimerloop.pas' {frmDimerLoop},

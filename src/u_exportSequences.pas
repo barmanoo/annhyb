@@ -4,7 +4,7 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, ExtCtrls, Mask {, ToolEdit};
+  Dialogs, StdCtrls, ExtCtrls, Mask;
 
 type
   TfrmExportSequences = class(TForm)

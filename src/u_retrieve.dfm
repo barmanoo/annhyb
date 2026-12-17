@@ -105,7 +105,7 @@ object frmRetrieve: TfrmRetrieve
     Enabled = False
     TabOrder = 5
     TabStop = True
-    OnClick = rb_OneSeqOneFileClick
+    OnClick = save_after_retrieveClick
   end
   object rb_OneSeqOneFile: TRadioButton
     Left = 40
@@ -115,17 +115,26 @@ object frmRetrieve: TfrmRetrieve
     Caption = 'Only one sequence by file '
     Enabled = False
     TabOrder = 6
-    OnClick = rb_OneSeqOneFileClick
+    OnClick = save_after_retrieveClick
   end
-  object de: TDirectoryEdit
+  object de: TEdit
     Left = 40
     Top = 424
-    Width = 361
+    Width = 281
     Height = 22
     Hint = 'Set output directory for saving retrieved sequences'
     Enabled = False
-    NumGlyphs = 1
     TabOrder = 7
+  end
+  object BrowseButton: TButton
+    Left = 328
+    Top = 424
+    Width = 73
+    Height = 22
+    Caption = 'Browse...'
+    Enabled = False
+    TabOrder = 8
+    OnClick = BrowseButtonClick
   end
   object btChange: TButton
     Left = 344
@@ -139,7 +148,7 @@ object frmRetrieve: TfrmRetrieve
     Font.Name = 'Arial'
     Font.Style = []
     ParentFont = False
-    TabOrder = 8
+    TabOrder = 9
     OnClick = btChangeClick
   end
   object cbServerURL_retrieve: TComboBox
@@ -149,6 +158,6 @@ object frmRetrieve: TfrmRetrieve
     Height = 22
     Style = csDropDownList
     ItemHeight = 14
-    TabOrder = 9
+    TabOrder = 10
   end
 end

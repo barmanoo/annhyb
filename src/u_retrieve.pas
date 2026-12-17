@@ -25,7 +25,7 @@ interface
 
 uses shellapi,
   Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls, Mask, rxToolEdit {, ToolEdit};
+  StdCtrls;
 
 type
   TfrmRetrieve = class(TForm)
@@ -38,7 +38,8 @@ type
     lbSeqToRe: TLabel;
     rb_allSeqOneFile: TRadioButton;
     rb_OneSeqOneFile: TRadioButton;
-    de: TDirectoryEdit;
+    de: TEdit;
+    BrowseButton: TButton;
     Label1: TLabel;
     btChange: TButton;
     cbServerURL_retrieve: TComboBox;
@@ -47,7 +48,7 @@ type
       Shift: TShiftState);
     procedure Button3Click(Sender: TObject);
     procedure save_after_retrieveClick(Sender: TObject);
-    procedure rb_OneSeqOneFileClick(Sender: TObject);
+    procedure BrowseButtonClick(Sender: TObject);
     procedure btChangeClick(Sender: TObject);
   private
     { Private declarations }
@@ -60,7 +61,7 @@ var
 
 implementation
 
-uses u_options;
+uses Vcl.FileCtrl, u_options;
 
 {$R *.DFM}
 
@@ -86,14 +87,20 @@ end;
 
 procedure TfrmRetrieve.save_after_retrieveClick(Sender: TObject);
 begin
-rb_OneSeqOneFile.Enabled:=save_after_retrieve.Checked;
-rb_allSeqOneFile.Enabled:=save_after_retrieve.Checked;
+  rb_OneSeqOneFile.Enabled := save_after_retrieve.Checked;
+  rb_allSeqOneFile.Enabled := save_after_retrieve.Checked;
+  de.Enabled := save_after_retrieve.Checked and rb_OneSeqOneFile.Checked;
+  Label1.Enabled := de.Enabled;
+  BrowseButton.Enabled := de.Enabled;
 end;
 
-procedure TfrmRetrieve.rb_OneSeqOneFileClick(Sender: TObject);
+procedure TfrmRetrieve.BrowseButtonClick(Sender: TObject);
+var
+  Directories: TArray<string>;
 begin
-label1.Enabled:=rb_oneseqonefile.checked;
-de.Enabled:=rb_oneseqonefile.checked;
+  if SelectDirectory(de.Text, Directories, [], 'Select output directory', '', '', Handle)
+    and (Length(Directories) > 0) then
+    de.Text := Directories[0];
 end;
 
 procedure TfrmRetrieve.btChangeClick(Sender: TObject);

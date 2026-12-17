@@ -37,7 +37,7 @@ type
     procedure btCloseClick(Sender: TObject);
     procedure btDownloadClick(Sender: TObject);
     procedure IdHTTP1Work(Sender: TObject; AWorkMode: TWorkMode;
-      const AWorkCount: Integer);
+      AWorkCount: Int64);
   private
     { Private declarations }
   public
@@ -95,7 +95,7 @@ st.free;
 end;
 
 procedure TfrmUpdate.IdHTTP1Work(Sender: TObject; AWorkMode: TWorkMode;
-  const AWorkCount: Integer);
+  AWorkCount: Int64);
 begin
 application.ProcessMessages;
 end;

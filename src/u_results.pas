@@ -27,7 +27,7 @@ interface
 
 uses
   Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
-  StdCtrls,printers, Menus, RxRichEd, ToolWin, ComCtrls;
+  StdCtrls,printers, Menus, ToolWin, ComCtrls;
 
 type
   TfrmResults = class(TForm)
@@ -39,7 +39,7 @@ type
     N1: TMenuItem;
     Selectall1: TMenuItem;
     Saveas1: TMenuItem;
-    RxResults: TRxRichEdit;
+    RxResults: TRichEdit;
     N2: TMenuItem;
     N3: TMenuItem;
     Print1: TMenuItem;
@@ -65,7 +65,7 @@ var frmResults: TfrmResults;
 
 implementation
 
-uses u_annhyb, u_options, u_confirmfile;
+uses u_richtext, u_annhyb, u_options, u_confirmfile;
 
 {$R *.dfm}
 
@@ -203,6 +203,7 @@ end;
 procedure TfrmResults.FormShow(Sender: TObject);
 begin
 flag_data_saved:=false;
+SetAutoWordSelection(RxResults, True);
 rxResults.setfocus;
 rxResults.SelStart:=0;
 end;
