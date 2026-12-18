@@ -227,7 +227,7 @@ end;
 
 function compseq(s:shortstring):shortstring;
 var comps:shortstring;
-    t:byte;
+    t:Integer;
 begin
 s:=uppercase(stringreplace(s,' ','',[rfReplaceAll]));
 comps:='';
@@ -235,7 +235,7 @@ t:=1;
 while t<=length(s) do
     begin
     if (pos(s[t],iupac)<>0) or (s[t]='I') then
-        if (s[t+1]='/') then
+        if (t + 2 <= Length(s)) and (s[t + 1] = '/') then
            begin
            comps:=comps+s[t+2];
            inc(t,2);
@@ -297,7 +297,7 @@ for t:=1 to length(s) do
 s:=stringreplace(s,' ','',[rfReplaceAll]);
 for t:=1 to length(s) do
     if (pos(s[t],iupac)<>0) or (s[t]='I') then
-        if (s[t-1]<>'/') then
+        if (t = 1) or (s[t - 1] <> '/') then
            s_iupac:=s_iupac+s[t];
 
 if flaggroup then
