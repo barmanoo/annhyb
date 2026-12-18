@@ -1,20 +1,14 @@
 # AnnHyb
 
 
-AnnHyb is **NO LONGER** developed. The last available version is 4.946.
-
-
 AnnHyb is a tool for working with and managing nucleotide sequences in multiple formats.
 The features include sequence viewer, sequence editor, sequence annotation, format conversion, oligonucleotides alignment, restriction analysis, pattern searching, retrieval from servers, multi-alignment viewer, consensus determination, etc.
 
 AnnHyb is free software, and is released under the GNU General Public License.
 
-AnnHyb runs under Microsoft-Windows (NT4, 2000, XP, Vista, Win7 and Win10)
-
-A light version of AnnHyb for Linux and Mac OS is available at PyAnnHyb
+AnnHyb runs under Microsoft-Windows. v 4.x runs on NT4, 2000, XP, Vista, Win7 and Win10, v. 5.x runs on WIn10 and Win11. 
 
 If you find it useful, please send me a nice postcard
-
 
 
 
