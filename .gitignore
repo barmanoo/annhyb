@@ -1,1 +1,3 @@
-src/annhyb.exe
+src/annhyb*.exe
+src/annhyb*.zip
+__history

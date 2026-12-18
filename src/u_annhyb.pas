@@ -1204,22 +1204,22 @@ if frmPreferences.rb_proxy_server.Checked then
     end;
 //retrieve ver.dat file
 try
-    s:=frmMain.idHTTP1.get(annhyb_site+'ver.dat');
+    s := frmMain.idHTTP1.get(annhyb_site + '/raw/refs/heads/main/src/ver.dat');
 except
-    frmUpdate.label1.caption:='Check your internet connection!';
+    frmUpdate.label1.caption := 'Check your internet connection!';
 end; //try
 
-s:=trim(s);
-val(version_number,v,erreur); //version prog
-val(s,v2,erreur);    //available version
-if v2>v then
+s := trim(s);
+val(version_number, v, erreur); //version prog
+val(s, v2, erreur);    //available version
+if v2 > v then
     begin
-    frmUpdate.label1.caption:='A new version ('+s+') of AnnHyb is available!';
-    frmUpdate.btDownload.Enabled:=true;
+    frmUpdate.label1.caption := 'A new version (' + s + ') of AnnHyb is available!';
+    frmUpdate.btDownload.Enabled := true;
     frmUpdate.show;
     end
 else
-    frmUpdate.label1.caption:='Your version of AnnHyb ('+version_number+') is the most recent';
+    frmUpdate.label1.caption := 'Your version of AnnHyb (' + version_number + ') is the most recent';
 end; //check_version
 
 procedure menu_recent_projects;

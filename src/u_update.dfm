@@ -12,9 +12,7 @@ object frmUpdate: TfrmUpdate
   Font.Name = 'Arial'
   Font.Style = []
   FormStyle = fsStayOnTop
-  OldCreateOrder = False
   Position = poScreenCenter
-  PixelsPerInch = 96
   TextHeight = 14
   object Label1: TLabel
     Left = 24
@@ -40,18 +38,23 @@ object frmUpdate: TfrmUpdate
     Caption = 'Download and install'
     Enabled = False
     TabOrder = 1
+    Visible = False
     OnClick = btDownloadClick
   end
   object IdHTTP1: TIdHTTP
     OnWork = IdHTTP1Work
-    AllowCookies = True
     ProxyParams.BasicAuthentication = False
     ProxyParams.ProxyPort = 0
     Request.ContentLength = -1
+    Request.ContentRangeEnd = -1
+    Request.ContentRangeStart = -1
+    Request.ContentRangeInstanceLength = -1
     Request.ContentType = 'text/html'
     Request.Accept = 'text/html, */*'
     Request.BasicAuthentication = False
     Request.UserAgent = 'Mozilla/3.0 (compatible; Indy Library)'
+    Request.Ranges.Units = 'bytes'
+    Request.Ranges = <>
     HTTPOptions = [hoForceEncodeParams]
     Left = 256
     Top = 16
