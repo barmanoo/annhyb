@@ -628,7 +628,7 @@ type str4=string[4];
 
 const version=version_number+' '+version_type+' '+version_date;
 
-      annhyb_site='http://www.bioinformatics.org/annhyb/';
+      annhyb_site = 'https://github.com/barmanoo/annhyb';
       maxObject=1024;
 
       C_oligo=1;
@@ -8458,7 +8458,7 @@ end;
 
 procedure TfrmMain.mo_webClick(Sender: TObject);
 begin
-ShellExecute(0,Nil,PChar(annhyb_site),Nil,Nil,SW_NORMAL);
+ShellExecute(0, Nil, PChar(annhyb_site), Nil, Nil, SW_NORMAL);
 end;
 
 procedure TfrmMain.lv_oligoClick(Sender: TObject);

@@ -137,7 +137,7 @@ object frmMain: TfrmMain
             ParentFont = False
           end
           object lbSeq2: TLabel
-            Left = 587
+            Left = 581
             Top = 43
             Width = 8
             Height = 14
@@ -152,7 +152,7 @@ object frmMain: TfrmMain
             ExplicitLeft = 776
           end
           object Label1: TLabel
-            Left = 587
+            Left = 581
             Top = 73
             Width = 8
             Height = 14
@@ -167,7 +167,7 @@ object frmMain: TfrmMain
             ExplicitLeft = 776
           end
           object lbRevComp4: TLabel
-            Left = 587
+            Left = 581
             Top = 100
             Width = 8
             Height = 14
@@ -386,7 +386,7 @@ object frmMain: TfrmMain
             ParentFont = False
           end
           object SpeedButton1: TSpeedButton
-            Left = 439
+            Left = 433
             Top = 12
             Width = 49
             Height = 25
@@ -404,7 +404,7 @@ object frmMain: TfrmMain
           object rev: TEdit
             Left = 51
             Top = 94
-            Width = 533
+            Width = 527
             Height = 25
             Hint = 'reverted and complemented oligo sequence'
             Anchors = [akLeft, akTop, akRight]
@@ -420,11 +420,12 @@ object frmMain: TfrmMain
             OnChange = revChange
             OnEnter = ed_seq_nameEnter
             OnKeyPress = seqKeyPress
+            ExplicitWidth = 533
           end
           object ed_oligo_name: TEdit
             Left = 51
             Top = 12
-            Width = 382
+            Width = 376
             Height = 25
             Hint = 'Insert the name of oligonucleotide|Insert the name of oligo'
             Anchors = [akLeft, akTop, akRight]
@@ -441,11 +442,12 @@ object frmMain: TfrmMain
             OnEnter = ed_seq_nameEnter
             OnKeyPress = ed_seq_nameKeyPress
             OnKeyUp = ed_oligo_nameKeyUp
+            ExplicitWidth = 382
           end
           object seq: TEdit
             Left = 51
             Top = 39
-            Width = 533
+            Width = 527
             Height = 25
             Hint = 'Insert the sequence of oligo'
             Anchors = [akLeft, akTop, akRight]
@@ -465,11 +467,12 @@ object frmMain: TfrmMain
             OnChange = seqChange
             OnEnter = ed_seq_nameEnter
             OnKeyPress = seqKeyPress
+            ExplicitWidth = 533
           end
           object seq_iupac: TEdit
             Left = 51
             Top = 67
-            Width = 533
+            Width = 527
             Height = 25
             Hint = 'IUB oligo sequence'
             TabStop = False
@@ -484,6 +487,7 @@ object frmMain: TfrmMain
             ReadOnly = True
             TabOrder = 3
             OnKeyPress = ed_seq_checksumKeyPress
+            ExplicitWidth = 533
           end
           object len: TEdit
             Left = 51
@@ -645,7 +649,7 @@ object frmMain: TfrmMain
           object lvAlign: TListView
             Left = 8
             Top = 208
-            Width = 577
+            Width = 571
             Height = 222
             Anchors = [akLeft, akTop, akRight, akBottom]
             Checkboxes = True
@@ -695,9 +699,10 @@ object frmMain: TfrmMain
             OnCompare = lvAlignCompare
             OnDblClick = lvAlignDblClick
             OnEnter = mmHeaderEnter
+            ExplicitWidth = 577
           end
           object cbColor: TComboBoxEx
-            Left = 493
+            Left = 487
             Top = 12
             Width = 89
             Height = 24
@@ -788,6 +793,7 @@ object frmMain: TfrmMain
             OnEnter = cbColorEnter
             Images = il_color
             DropDownCount = 18
+            ExplicitLeft = 493
           end
         end
       end
@@ -1105,24 +1111,26 @@ object frmMain: TfrmMain
       object ed_seq_longname: TEdit
         Left = 242
         Top = 12
-        Width = 363
+        Width = 357
         Height = 23
         Hint = 'Sequence long name'
         Anchors = [akLeft, akTop, akRight]
         TabOrder = 3
         OnChange = ed_seq_longnameChange
         OnEnter = ed_seq_nameEnter
+        ExplicitWidth = 363
       end
       object ed_seq_descrip: TEdit
         Left = 56
         Top = 35
-        Width = 549
+        Width = 543
         Height = 23
         Hint = 'description of sequence'
         Anchors = [akLeft, akTop, akRight]
         TabOrder = 4
         OnChange = ed_seq_descripChange
         OnEnter = ed_seq_nameEnter
+        ExplicitWidth = 549
       end
       object ed_seq_type: TEdit
         Left = 146
@@ -1220,7 +1228,7 @@ object frmMain: TfrmMain
         object lvAnnotations: TListView
           Left = 0
           Top = 13
-          Width = 612
+          Width = 606
           Height = 130
           Anchors = [akLeft, akTop, akRight, akBottom]
           Columns = <
@@ -1254,6 +1262,7 @@ object frmMain: TfrmMain
           TabOrder = 0
           ViewStyle = vsReport
           OnDblClick = lvAnnotationsDblClick
+          ExplicitWidth = 612
         end
       end
     end
@@ -1498,7 +1507,7 @@ object frmMain: TfrmMain
         object edConsensus: TEdit
           Left = 99
           Top = 33
-          Width = 489
+          Width = 483
           Height = 24
           Anchors = [akLeft, akTop, akRight]
           Font.Charset = ANSI_CHARSET
@@ -1508,6 +1517,7 @@ object frmMain: TfrmMain
           Font.Style = []
           ParentFont = False
           TabOrder = 2
+          ExplicitWidth = 489
         end
         object edHomol: TEdit
           Left = 424
@@ -1671,7 +1681,7 @@ object frmMain: TfrmMain
       Left = 251
       Top = 0
       Width = 136
-      Height = 30
+      Height = 14
       Caption = ' (c) Olivier Friard 1997-2026'
       Enabled = False
       Font.Charset = DEFAULT_CHARSET

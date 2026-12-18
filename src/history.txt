@@ -1,6 +1,11 @@
 AnnHyb's history      (dates are in ISO format YYYY-MM-DD or in european format dd/mm/yy)
 ----------------
 
+v. 5.0.0 (2026-12-18):
+- migration to pure VCL to remove the dependency to RxLib.
+The migration was done with the use of ChatGPT 6.3 Astra
+
+
 version 4.946 (2012-04-14):
 - replaced URL of EBI and NCBI sequences server
 (thanks to Dr. Serge Thal)
@@ -143,7 +148,7 @@ version 4.934 (2006-02-23):
 
 version 4.933 (2005-12-07):
 - fixed big bug introduced in version 4.932: new projects were not reloaded
-- changed the "ISO-8859-1" encoding characters set to support specials characters like é à ü
+- changed the "ISO-8859-1" encoding characters set to support specials characters like ï¿½ ï¿½ ï¿½
 - fixed bug in edit box the "Select sequences/oligo" window. This edit box can be used to select
  oligo/sequences using key word
 - fixed bug in nucleotide position in the Edit sequence window: the position was not correct when
