@@ -5006,8 +5006,12 @@ with frmMain do
 end; //affiche_al
 
 procedure TfrmMain.tvChange(Sender: TObject; Node: TTreeNode);
-var i:integer;
+var
+  Oligo: pTo;
 begin
+if Node = nil then
+  Exit;
+
 if tv.selected.text='Multiple alignment' then   //multiple alignment list
    begin
    pc.ActivePage:=tabMAList;
@@ -5029,23 +5033,30 @@ if tv.selected.text='Oligo' then   //oligo's list
    show_oligo_list;
    end;
 
-if node.imageindex=c_oligo then    //single oligo
-   begin
-   flag_force_maj_oligo:=true;
-   memstrOligo:=node.text;
-   statusbar1.panels[0].text:='';
-   ed_oligo_name.text:=pTo(tv.Selected.Data)^.name;
-   seq.text:=pTo(tv.Selected.Data)^.seq;
-   frmOligoNotes.mm_oligonotes.Text:=pTo(tv.Selected.Data)^.notes;
-   ed_oligo_salt_cc.text:=floattostr2(pTo(tv.Selected.Data)^.salt*1000);
-   ed_oligo_cc.text:=floattostr2(pTo(tv.Selected.Data)^.conc*1e9);
-   cbColor.ItemIndex:=rev_col(pTo(tv.Selected.Data)^.view);
-   lvAlign.Items.clear;
-   affiche_align_results(pTo(tv.Selected.Data)^.found_seq);
-   affiche_align_results(pTo(tv.Selected.Data)^.found_ma);
-   pc.ActivePage:=tb_oligo;
-   flag_force_maj_oligo:=false;
-   end;
+if Node.ImageIndex = c_oligo then
+begin
+  Oligo := pTo(Node.Data);
+  if Oligo = nil then
+    Exit;
+
+  flag_force_maj_oligo := True;
+  try
+    memstrOligo := Node.Text;
+    StatusBar1.Panels[0].Text := '';
+    ed_oligo_name.Text := Oligo^.name;
+    seq.Text := Oligo^.seq;
+    frmOligoNotes.mm_oligonotes.Text := Oligo^.notes;
+    ed_oligo_salt_cc.Text := floattostr2(Oligo^.salt * 1000);
+    ed_oligo_cc.Text := floattostr2(Oligo^.conc * 1e9);
+    cbColor.ItemIndex := rev_col(Oligo^.view);
+    lvAlign.Items.Clear;
+    affiche_align_results(Oligo^.found_seq);
+    affiche_align_results(Oligo^.found_ma);
+    pc.ActivePage := tb_oligo;
+  finally
+    flag_force_maj_oligo := False;
+  end;
+end;
 
 if tv.selected.text='Sequence' then   //list of sequences
    begin
@@ -6946,21 +6957,23 @@ showmessage('This is a calculated value that can not be modified by user');
 end;
 
 procedure TfrmMain.cbColorChange(Sender: TObject);
+var
+  Node: TTreeNode;
+  Index: Integer;
 begin
-if numoligo=0 then
-   exit;
-if (tv.selected<>nil) and (tv.selected.imageindex=c_oligo) then
-   begin
-//   showmessage(inttostr(cbColor.itemindex));
-   if (cbColor.itemindex=16) then //efface oligo trouvés si choix "none"
-       begin
-       pto(tv.selected.data)^.found_seq:='';
-       lvAlign.clear;
-       pto(tv.selected.data)^.view:=0;
-       end
-   else
-       pto(tv.selected.data)^.view:=color_rsf[cbColor.itemindex];
-   end;
+  // TComboBoxEx also fires OnChange while loading the selected tree node.
+  if flag_force_maj_oligo then
+    Exit;
+
+  Node := tv.Selected;
+  if (Node = nil) or (Node.ImageIndex <> c_oligo) or (Node.Data = nil) then
+    Exit;
+
+  Index := cbColor.ItemIndex;
+  if (Index < Low(color_rsf)) or (Index > High(color_rsf)) then
+    Exit;
+
+  pTo(Node.Data)^.view := color_rsf[Index];
 end;
 
 procedure TfrmMain.cbColorEnter(Sender: TObject);

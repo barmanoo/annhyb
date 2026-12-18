@@ -264,36 +264,37 @@ group:=s;
 end;
 
 function format_iupac(s:string;flaggroup:boolean):string;
-var t,t1,v:integer;
-    s_iupac:string;
+var
+  t, t1, v, ClosePos: Integer;
+  s_iupac: string;
 begin
 s:=ansiuppercase(s);
 s_iupac:='';
-//degenerated bases
-for t:=1 to length(s) do
-    if s[t]='(' then  //init denerate position
-        begin
-        t1:=t;
-        v:=0;
-        repeat
-	          inc(t1);
-        	  case s[t1] of 'A':v:=v or 1;
-                          'C':v:=v or 2;
-                          'G':v:=v or 4;
-                          'T':v:=v or 8;
-		                      end;
-        until (s[t1]=')') or (t1>=length(s));
-        if s[t1]=')' then
-            begin
-            s[t]:=iupac[v];
-            repeat
-                delete(s,t+1,1);
-                if s[t+1]=')' then
-                    break;
-            until false;
-            delete(s,t+1,1);
-            end;
-        end;
+// Recheck the length after each replacement. The last group may be incomplete.
+t := 1;
+while t <= Length(s) do
+begin
+  if s[t] = '(' then
+  begin
+    ClosePos := Pos(')', s, t + 1);
+    if ClosePos = 0 then
+      Break;
+    v := 0;
+    for t1 := t + 1 to ClosePos - 1 do
+      case s[t1] of
+        'A': v := v or 1;
+        'C': v := v or 2;
+        'G': v := v or 4;
+        'T': v := v or 8;
+      end;
+    if (v > 0) and (v <= Length(iupac)) then
+    begin
+      s[t] := iupac[v];
+      Delete(s, t + 1, ClosePos - t);
+    end;
+  end;
+  Inc(t);
+end;
 s:=stringreplace(s,' ','',[rfReplaceAll]);
 for t:=1 to length(s) do
     if (pos(s[t],iupac)<>0) or (s[t]='I') then
