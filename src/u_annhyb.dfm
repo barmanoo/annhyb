@@ -11,29 +11,28 @@ object frmMain: TfrmMain
   Font.Name = 'Arial'
   Font.Style = []
   Menu = MainMenu1
-  OldCreateOrder = True
   Position = poScreenCenter
   OnClose = close_
   OnCreate = create
   OnResize = FormResize
   OnShow = FormShow
-  PixelsPerInch = 96
   TextHeight = 16
   object Splitter1: TSplitter
     Left = 122
-    Top = 42
+    Top = 72
     Width = 2
-    Height = 490
+    Height = 460
     Color = clBtnFace
     ParentColor = False
     ResizeStyle = rsUpdate
+    ExplicitTop = 42
     ExplicitHeight = 580
   end
   object pc: TPageControl
     Left = 124
-    Top = 42
+    Top = 72
     Width = 620
-    Height = 490
+    Height = 460
     HelpContext = 2
     ActivePage = seqtab
     Align = alClient
@@ -47,38 +46,30 @@ object frmMain: TfrmMain
     ShowHint = True
     TabOrder = 0
     OnChange = pcChange
-    ExplicitWidth = 776
-    ExplicitHeight = 619
     object tb_oligo: TTabSheet
       Caption = 'Oligo'
-      ExplicitWidth = 768
-      ExplicitHeight = 589
       object Panel2: TPanel
         Left = 0
         Top = 0
         Width = 612
-        Height = 460
+        Height = 430
         Align = alClient
         BevelOuter = bvNone
         Caption = 'Panel2'
         TabOrder = 0
-        ExplicitWidth = 768
-        ExplicitHeight = 589
         object Panel3: TPanel
           Left = 0
           Top = 0
           Width = 612
-          Height = 460
+          Height = 430
           Align = alClient
           BevelOuter = bvNone
           DragKind = dkDock
           TabOrder = 0
           OnMouseDown = Panel2MouseDown
-          ExplicitWidth = 768
-          ExplicitHeight = 589
           DesignSize = (
             612
-            460)
+            430)
           object lbName: TLabel
             Left = 20
             Top = 19
@@ -429,7 +420,6 @@ object frmMain: TfrmMain
             OnChange = revChange
             OnEnter = ed_seq_nameEnter
             OnKeyPress = seqKeyPress
-            ExplicitWidth = 689
           end
           object ed_oligo_name: TEdit
             Left = 51
@@ -451,7 +441,6 @@ object frmMain: TfrmMain
             OnEnter = ed_seq_nameEnter
             OnKeyPress = ed_seq_nameKeyPress
             OnKeyUp = ed_oligo_nameKeyUp
-            ExplicitWidth = 538
           end
           object seq: TEdit
             Left = 51
@@ -476,7 +465,6 @@ object frmMain: TfrmMain
             OnChange = seqChange
             OnEnter = ed_seq_nameEnter
             OnKeyPress = seqKeyPress
-            ExplicitWidth = 689
           end
           object seq_iupac: TEdit
             Left = 51
@@ -496,7 +484,6 @@ object frmMain: TfrmMain
             ReadOnly = True
             TabOrder = 3
             OnKeyPress = ed_seq_checksumKeyPress
-            ExplicitWidth = 689
           end
           object len: TEdit
             Left = 51
@@ -659,7 +646,7 @@ object frmMain: TfrmMain
             Left = 8
             Top = 208
             Width = 577
-            Height = 252
+            Height = 222
             Anchors = [akLeft, akTop, akRight, akBottom]
             Checkboxes = True
             Columns = <
@@ -708,8 +695,6 @@ object frmMain: TfrmMain
             OnCompare = lvAlignCompare
             OnDblClick = lvAlignDblClick
             OnEnter = mmHeaderEnter
-            ExplicitWidth = 733
-            ExplicitHeight = 381
           end
           object cbColor: TComboBoxEx
             Left = 493
@@ -798,13 +783,11 @@ object frmMain: TfrmMain
                 SelectedImageIndex = 15
               end>
             Anchors = [akTop, akRight, akBottom]
-            ItemHeight = 16
             TabOrder = 13
             OnChange = cbColorChange
             OnEnter = cbColorEnter
             Images = il_color
             DropDownCount = 18
-            ExplicitLeft = 649
           end
         end
       end
@@ -812,34 +795,28 @@ object frmMain: TfrmMain
     object tabOligolist: TTabSheet
       Caption = 'Oligo list'
       ImageIndex = 4
-      ExplicitWidth = 768
-      ExplicitHeight = 589
       object dock_oligolist: TPanel
         Left = 0
         Top = 0
         Width = 612
-        Height = 460
+        Height = 430
         Align = alClient
         DockSite = True
         TabOrder = 0
-        ExplicitWidth = 768
-        ExplicitHeight = 589
         object panel_oligolist: TPanel
           Left = 1
           Top = 1
           Width = 610
-          Height = 458
+          Height = 428
           Align = alClient
           DragKind = dkDock
           TabOrder = 0
           OnMouseDown = panel_oligolistMouseDown
-          ExplicitWidth = 766
-          ExplicitHeight = 587
           object lv_oligo: TListView
             Left = 1
             Top = 1
             Width = 608
-            Height = 456
+            Height = 426
             Align = alClient
             Checkboxes = True
             Columns = <
@@ -896,8 +873,6 @@ object frmMain: TfrmMain
             OnColumnClick = lv_oligoColumnClick
             OnCompare = lv_oligoCompare
             OnDblClick = lv_oligoDblClick
-            ExplicitWidth = 764
-            ExplicitHeight = 585
           end
         end
       end
@@ -905,11 +880,9 @@ object frmMain: TfrmMain
     object seqtab: TTabSheet
       Caption = 'Sequence'
       ImageIndex = 3
-      ExplicitWidth = 768
-      ExplicitHeight = 589
       DesignSize = (
         612
-        460)
+        430)
       object Splitter3: TSplitter
         Left = 0
         Top = 299
@@ -938,7 +911,6 @@ object frmMain: TfrmMain
         Align = alTop
         Constraints.MinHeight = 94
         TabOrder = 9
-        ExplicitWidth = 768
         object lbSeqName: TLabel
           Left = 25
           Top = 18
@@ -1095,13 +1067,12 @@ object frmMain: TfrmMain
         TabOrder = 0
         WordWrap = False
         OnEnter = mmHeaderEnter
-        ExplicitWidth = 768
       end
       object rxgcgseq: TRichEdit
         Left = 0
         Top = 305
         Width = 612
-        Height = 155
+        Height = 125
         Align = alClient
         EnableURLs = True
         Font.Charset = ANSI_CHARSET
@@ -1118,8 +1089,6 @@ object frmMain: TfrmMain
         WordWrap = False
         OnEnter = RichEditEnter
         OnSelectionChange = rxgcgseqSelectionChange
-        ExplicitWidth = 768
-        ExplicitHeight = 284
       end
       object ed_seq_name: TEdit
         Left = 56
@@ -1143,7 +1112,6 @@ object frmMain: TfrmMain
         TabOrder = 3
         OnChange = ed_seq_longnameChange
         OnEnter = ed_seq_nameEnter
-        ExplicitWidth = 519
       end
       object ed_seq_descrip: TEdit
         Left = 56
@@ -1155,7 +1123,6 @@ object frmMain: TfrmMain
         TabOrder = 4
         OnChange = ed_seq_descripChange
         OnEnter = ed_seq_nameEnter
-        ExplicitWidth = 705
       end
       object ed_seq_type: TEdit
         Left = 146
@@ -1234,7 +1201,6 @@ object frmMain: TfrmMain
         Ctl3D = True
         ParentCtl3D = False
         TabOrder = 10
-        ExplicitWidth = 768
         DesignSize = (
           612
           145)
@@ -1288,20 +1254,17 @@ object frmMain: TfrmMain
           TabOrder = 0
           ViewStyle = vsReport
           OnDblClick = lvAnnotationsDblClick
-          ExplicitWidth = 768
         end
       end
     end
     object tabSeqlist: TTabSheet
       Caption = 'Sequence list'
       ImageIndex = 3
-      ExplicitWidth = 768
-      ExplicitHeight = 589
       object lvSeq: TListView
         Left = 0
         Top = 0
         Width = 612
-        Height = 460
+        Height = 430
         Align = alClient
         Columns = <
           item
@@ -1338,23 +1301,16 @@ object frmMain: TfrmMain
         OnColumnClick = lvSeqColumnClick
         OnCompare = lvSeqCompare
         OnDblClick = lvSeqDblClick
-        ExplicitWidth = 768
-        ExplicitHeight = 589
       end
     end
     object tabMA: TTabSheet
       Caption = 'Multi-alignment'
       ImageIndex = 4
-      ExplicitWidth = 768
-      ExplicitHeight = 589
-      DesignSize = (
-        612
-        460)
       object split_ma: TSplitter
         Left = 97
         Top = 60
         Width = 2
-        Height = 400
+        Height = 355
         OnMoved = split_maMoved
         ExplicitHeight = 490
       end
@@ -1371,10 +1327,10 @@ object frmMain: TfrmMain
         Left = 0
         Top = 60
         Width = 97
-        Height = 400
+        Height = 355
         Align = alLeft
         EnableURLs = True
-        Font.Charset = DEFAULT_CHARSET
+        Font.Charset = ANSI_CHARSET
         Font.Color = clWindowText
         Font.Height = -13
         Font.Name = 'Courier New'
@@ -1385,20 +1341,18 @@ object frmMain: TfrmMain
         ParentFont = False
         PopupMenu = pm_reName
         ReadOnly = True
-        ScrollBars = ssNone
         TabOrder = 0
         WordWrap = False
         OnEnter = RichEditEnter
-        ExplicitHeight = 529
       end
       object re: TRichEdit
         Left = 99
         Top = 60
-        Width = 513
-        Height = 400
+        Width = 498
+        Height = 355
         Align = alClient
         EnableURLs = True
-        Font.Charset = DEFAULT_CHARSET
+        Font.Charset = ANSI_CHARSET
         Font.Color = clWindowText
         Font.Height = -13
         Font.Name = 'Courier New'
@@ -1406,18 +1360,15 @@ object frmMain: TfrmMain
         HideScrollBars = False
         ParentFont = False
         ReadOnly = True
-        ScrollBars = ssNone
         TabOrder = 1
         WordWrap = False
         OnEnter = RichEditEnter
-        ExplicitWidth = 669
-        ExplicitHeight = 529
       end
       object sbv: TScrollBar
-        Left = 596
-        Top = 29
+        Left = 597
+        Top = 60
         Width = 15
-        Height = 368
+        Height = 355
         Align = alRight
         Kind = sbVertical
         Min = 1
@@ -1425,13 +1376,11 @@ object frmMain: TfrmMain
         Position = 1
         TabOrder = 2
         OnChange = sbvChange
-        ExplicitLeft = 752
-        ExplicitHeight = 497
       end
       object sbh: TScrollBar
-        Left = 90
-        Top = 447
-        Width = 428
+        Left = 0
+        Top = 415
+        Width = 612
         Height = 15
         Align = alBottom
         Max = 1000
@@ -1450,7 +1399,6 @@ object frmMain: TfrmMain
         BevelOuter = bvNone
         Constraints.MaxHeight = 65
         TabOrder = 4
-        ExplicitWidth = 768
         DesignSize = (
           612
           57)
@@ -1560,7 +1508,6 @@ object frmMain: TfrmMain
           Font.Style = []
           ParentFont = False
           TabOrder = 2
-          ExplicitWidth = 645
         end
         object edHomol: TEdit
           Left = 424
@@ -1592,13 +1539,11 @@ object frmMain: TfrmMain
     object tabMAList: TTabSheet
       Caption = 'Multi-alignment list'
       ImageIndex = 5
-      ExplicitWidth = 768
-      ExplicitHeight = 589
       object lvMA: TListView
         Left = 0
         Top = 0
         Width = 612
-        Height = 460
+        Height = 430
         Align = alClient
         Columns = <
           item
@@ -1618,8 +1563,6 @@ object frmMain: TfrmMain
         ViewStyle = vsReport
         OnColumnClick = lvMAColumnClick
         OnCompare = lvMACompare
-        ExplicitWidth = 768
-        ExplicitHeight = 589
       end
     end
   end
@@ -1635,14 +1578,12 @@ object frmMain: TfrmMain
       item
         Width = 500
       end>
-    ExplicitTop = 661
-    ExplicitWidth = 900
   end
   object MainToolBar: TToolBar
     Left = 0
     Top = 0
     Width = 744
-    Height = 42
+    Height = 72
     AutoSize = True
     ButtonHeight = 30
     ButtonWidth = 40
@@ -1653,7 +1594,6 @@ object frmMain: TfrmMain
     ParentColor = False
     TabOrder = 2
     Transparent = False
-    ExplicitWidth = 900
     object tb_new: TToolButton
       Left = 0
       Top = 0
@@ -1669,7 +1609,7 @@ object frmMain: TfrmMain
       OnClick = tb_newClick
     end
     object tb_open: TToolButton
-      Left = 44
+      Left = 52
       Top = 0
       Hint = 'Open project'
       Caption = 'tb_open'
@@ -1679,7 +1619,7 @@ object frmMain: TfrmMain
       OnClick = mi_OpenProjectClick
     end
     object tb_saveproject: TToolButton
-      Left = 84
+      Left = 92
       Top = 0
       Hint = 'Save project'
       Caption = 'tb_saveproject'
@@ -1689,7 +1629,7 @@ object frmMain: TfrmMain
       OnClick = mi_SaveProjectClick
     end
     object ToolButton6: TToolButton
-      Left = 124
+      Left = 132
       Top = 0
       Width = 8
       Caption = 'ToolButton6'
@@ -1697,7 +1637,7 @@ object frmMain: TfrmMain
       Style = tbsSeparator
     end
     object tb_copy: TToolButton
-      Left = 132
+      Left = 140
       Top = 0
       Hint = 'Copy'
       Caption = 'tb_copy'
@@ -1707,7 +1647,7 @@ object frmMain: TfrmMain
       OnClick = mi_copyClick
     end
     object tb_cut: TToolButton
-      Left = 172
+      Left = 180
       Top = 0
       Hint = 'Cut'
       Caption = 'tb_cut'
@@ -1717,7 +1657,7 @@ object frmMain: TfrmMain
       OnClick = mi_cutClick
     end
     object tb_paste: TToolButton
-      Left = 212
+      Left = 220
       Top = 0
       Hint = 'Paste'
       AutoSize = True
@@ -1727,8 +1667,22 @@ object frmMain: TfrmMain
       ShowHint = True
       OnClick = mi_pasteClick
     end
+    object lb_copyright: TLabel
+      Left = 251
+      Top = 0
+      Width = 136
+      Height = 30
+      Caption = ' (c) Olivier Friard 1997-2026'
+      Enabled = False
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clBlack
+      Font.Height = -11
+      Font.Name = 'Arial'
+      Font.Style = []
+      ParentFont = False
+    end
     object ToolButton9: TToolButton
-      Left = 243
+      Left = 387
       Top = 0
       Width = 8
       Caption = 'ToolButton9'
@@ -1736,7 +1690,7 @@ object frmMain: TfrmMain
       Style = tbsSeparator
     end
     object tb_edit: TToolButton
-      Left = 251
+      Left = 395
       Top = 0
       Hint = 'Edit oligo/sequence'
       Caption = 'tb_edit'
@@ -1746,7 +1700,7 @@ object frmMain: TfrmMain
       OnClick = mi_EditSequenceClick
     end
     object tb_annotations: TToolButton
-      Left = 291
+      Left = 435
       Top = 0
       Hint = 'Sequence annotations'
       Caption = 'tb_annotations'
@@ -1756,7 +1710,7 @@ object frmMain: TfrmMain
       ShowHint = True
     end
     object tb_retrieve: TToolButton
-      Left = 331
+      Left = 475
       Top = 0
       Hint = 'Import sequence from server'
       Caption = 'tb_retrieve'
@@ -1766,7 +1720,7 @@ object frmMain: TfrmMain
       OnClick = tb_retrieveClick
     end
     object tb_tools: TToolButton
-      Left = 371
+      Left = 515
       Top = 0
       Hint = 'tools'
       Caption = 'tb_tools'
@@ -1776,7 +1730,7 @@ object frmMain: TfrmMain
       ShowHint = True
     end
     object tb_align_oligo: TToolButton
-      Left = 411
+      Left = 555
       Top = 0
       Hint = 'Align oligo with sequences'
       Caption = 'tb_align_oligo'
@@ -1957,36 +1911,21 @@ object frmMain: TfrmMain
       ShowHint = True
       OnClick = tb_downClick
     end
-    object lb_copyright: TLabel
-      Left = 247
-      Top = 38
-      Width = 136
-      Height = 30
-      Caption = ' (c) Olivier Friard 1997-2012'
-      Enabled = False
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clBlack
-      Font.Height = -11
-      Font.Name = 'Arial'
-      Font.Style = []
-      ParentFont = False
-    end
   end
   object recipient_tv: TPanel
     Left = 0
-    Top = 42
+    Top = 72
     Width = 122
-    Height = 490
+    Height = 460
     Align = alLeft
     Caption = 'recipient_tv'
     Constraints.MinWidth = 122
     TabOrder = 3
-    ExplicitHeight = 619
     object tv: TTreeView
       Left = 1
       Top = 1
       Width = 120
-      Height = 488
+      Height = 458
       Align = alClient
       DragMode = dmAutomatic
       HideSelection = False
@@ -2002,7 +1941,6 @@ object frmMain: TfrmMain
       OnEditing = tvEditing
       OnEnter = mmHeaderEnter
       OnMouseDown = tvMouseDown
-      ExplicitHeight = 617
     end
   end
   object MainMenu1: TMainMenu
@@ -2534,135 +2472,7 @@ object frmMain: TfrmMain
     Top = 442
     Bitmap = {
       494C010104000900040010001000FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
-      0000000000003600000028000000400000003000000001002000000000000030
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000003600000028000000400000002000000001002000000000000020
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
@@ -2920,12 +2730,8 @@ object frmMain: TfrmMain
       FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBFBFBFFC6C6
       C6FFB4B4B4FFF6F6F6FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF6F6
       F6FFB3B3B3FFC6C6C6FFFBFBFBFFFFFFFFFF424D3E000000000000003E000000
-      2800000040000000300000000100010000000000800100000000000000000000
+      2800000040000000200000000100010000000000000100000000000000000000
       000000000000000000000000FFFFFF0000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
-      0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
@@ -2957,14 +2763,18 @@ object frmMain: TfrmMain
   end
   object IdHTTP1: TIdHTTP
     OnWork = IdHTTP1Work
-    AllowCookies = True
     ProxyParams.BasicAuthentication = False
     ProxyParams.ProxyPort = 0
     Request.ContentLength = -1
+    Request.ContentRangeEnd = -1
+    Request.ContentRangeStart = -1
+    Request.ContentRangeInstanceLength = -1
     Request.ContentType = 'text/html'
     Request.Accept = 'text/html, */*'
     Request.BasicAuthentication = False
     Request.UserAgent = 'Mozilla/3.0 (compatible; Indy Library)'
+    Request.Ranges.Units = 'bytes'
+    Request.Ranges = <>
     HTTPOptions = [hoForceEncodeParams]
     Left = 608
     Top = 296

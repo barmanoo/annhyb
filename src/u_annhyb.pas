@@ -37,10 +37,10 @@ uses u_results,u_translate,u_codon_usage,util,u_export_seq,save_load_xml,u_save_
      OleCtrls,ScktComp, ExtCtrls, CheckLst,clipbrd, ColorGrd, ImgList,
      IdBaseComponent,IdComponent, IdTCPConnection, IdTCPClient,
      IdHTTP, IdException, xmldom,XMLIntf, msxmldom, XMLDoc,
-     dateutils, ToolWin,filectrl,ShlObj;
+     dateutils, ToolWin,filectrl,ShlObj, System.ImageList;
 
-const version_date='April 14, 2012';
-      version_number='4.946';
+const version_date='2016-12-18';
+      version_number='5.0.0';
       version_type='';
 
 type TfrmMain = class(TForm)
