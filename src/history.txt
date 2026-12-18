@@ -148,7 +148,7 @@ version 4.934 (2006-02-23):
 
 version 4.933 (2005-12-07):
 - fixed big bug introduced in version 4.932: new projects were not reloaded
-- changed the "ISO-8859-1" encoding characters set to support specials characters like � � �
+- changed the "ISO-8859-1" encoding characters set to support specials characters like      
 - fixed bug in edit box the "Select sequences/oligo" window. This edit box can be used to select
  oligo/sequences using key word
 - fixed bug in nucleotide position in the Edit sequence window: the position was not correct when
@@ -430,6 +430,7 @@ version 4 beta 23:
 
 
 08/04/2003 version 4 beta 20:
+
 - added dialog for confirmation when the result window is closed (if results were not saved or printed)
 - fixed various bugs (print multiple oligo, print selected sequence...)
 - added "Remove all" in the features window
@@ -441,6 +442,7 @@ version 4 beta 23:
 - added a "sequence reader" option (see Parameters window). wave files for nt must be in the annhyb4.exe directory.
 
 25/03/2003 version 4 beta 19:
+
 - workspaces are now reopen in a new AnnHyb session
 - features are managed in a "List view" component with color icon. The features window was totally redesigned to have a more simple interface. A double-click on a feature scroll the sequence to the its position.
 - an extension is now added to your file in the basis of sequence format you choose in the "Save sequence" dialog box
@@ -538,16 +540,17 @@ AnnHyb 3.5 beta 5
 18/01/2000
 The version 3 of AnnHyb is available
 
-24/03/2000
+2000-03-24:
+
 AnnHyb 3.14: serious bug fixed!
 
 
-16/08/1999:
+1999-08-16:
 
 Annhyb version 2.22
 
 
-28/05/1998:
+1998-05-28:
 
 AnnHyb for windows95
 
