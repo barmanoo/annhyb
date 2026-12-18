@@ -1047,7 +1047,7 @@ with frmMain do
     mem_nf_seq:=s;
     sq[nb_seq]^.seqrtf:=sq[nb_seq]^.seq;
     format_gcg(sq[nb_seq]^.seqrtf,1);
-    rxgcgseq.Text:=pSq(tv.Selected.Data)^.seqrtf;
+    LoadRichText(rxgcgseq, pSq(tv.Selected.Data)^.seqrtf);
     affiche_header;
     affiche_features;
 
@@ -3128,15 +3128,11 @@ format_gcg(sq[nb_seq]^.seqrtf,1);
 sq[nb_seq]^.flag_f_ok:=true;
 sq[nb_seq]^.memposheader:=0;
 tnode:=tv.Items.AddchildObject(tv.Items[i],sq[nb_seq]^.name,sq[nb_seq]);
-tnode.makevisible;
-tnode.imageindex:=2;
-//tnode.edittext;
-tnode.Selected:=true;
-
-rxgcgseq.Text:=pSq(tv.Selected.Data)^.seqrtf;
-affiche_header;
-tnode.Selected:=true;
-activecontrol:=ed_seq_name;
+tnode.ImageIndex := c_sequence;
+tnode.MakeVisible;
+// tvChange displays the entry and caches its RTF when the node is selected.
+tnode.Selected := True;
+ActiveControl := ed_seq_name;
 fwsc('new sequence');
 end;
 
@@ -6317,7 +6313,7 @@ clear_oligo_search(pSq(tv.Selected.Data)^.name);
 pSq(tv.Selected.Data)^.seq:=clearseq(edit_seq.seqed2.text);
 pSq(tv.Selected.Data)^.seqrtf:=pSq(tv.Selected.Data)^.seq;
 format_gcg(pSq(tv.Selected.Data)^.seqrtf,1);
-rxgcgseq.Text:=pSq(tv.Selected.Data)^.seqrtf;
+LoadRichText(rxgcgseq, pSq(tv.Selected.Data)^.seqrtf);
 affiche_header;
 affiche_features;
 //pSq(tv.Selected.Data)^.flag_f_ok:=true;
@@ -8588,7 +8584,7 @@ if clipboard.HasFormat(cf_text) then
 
     pSq(tv.Selected.Data)^.seqrtf:=pSq(tv.Selected.Data)^.seq;
     format_gcg(pSq(tv.Selected.Data)^.seqrtf,1);
-    rxgcgseq.Text:=pSq(tv.Selected.Data)^.seqrtf;
+    LoadRichText(rxgcgseq, pSq(tv.Selected.Data)^.seqrtf);
     affiche_header;
     affiche_features;
     rxgcgseq.selstart:=mem_selstart;
@@ -8616,7 +8612,7 @@ if pos1>pos2 then
 delete(pSq(tv.Selected.Data)^.seq,pos1,pos2-pos1+1);
 pSq(tv.Selected.Data)^.seqrtf:=pSq(tv.Selected.Data)^.seq;
 format_gcg(pSq(tv.Selected.Data)^.seqrtf,1);
-rxgcgseq.Text:=pSq(tv.Selected.Data)^.seqrtf;
+LoadRichText(rxgcgseq, pSq(tv.Selected.Data)^.seqrtf);
 affiche_header;
 affiche_features;
 rxgcgseq.selstart:=mem_selstart;
@@ -8650,7 +8646,7 @@ delete(pSq(tv.Selected.Data)^.seq,pos2+1,length(pSq(tv.Selected.Data)^.seq));
 delete(pSq(tv.Selected.Data)^.seq,1,pos1-1);
 pSq(tv.Selected.Data)^.seqrtf:=pSq(tv.Selected.Data)^.seq;
 format_gcg(pSq(tv.Selected.Data)^.seqrtf,1);
-rxgcgseq.Text:=pSq(tv.Selected.Data)^.seqrtf;
+LoadRichText(rxgcgseq, pSq(tv.Selected.Data)^.seqrtf);
 affiche_header;
 affiche_features;
 end;
@@ -8789,7 +8785,7 @@ pSq(tv.Selected.Data)^.seq:=copy(pSq(tv.Selected.Data)^.seq,1,pos1-1)
                             +copy(pSq(tv.Selected.Data)^.seq,pos2+1,maxint);
 pSq(tv.Selected.Data)^.seqrtf:=pSq(tv.Selected.Data)^.seq;
 format_gcg(pSq(tv.Selected.Data)^.seqrtf,1);
-rxgcgseq.Text:=pSq(tv.Selected.Data)^.seqrtf;
+LoadRichText(rxgcgseq, pSq(tv.Selected.Data)^.seqrtf);
 affiche_features;
 rxgcgseq.selstart:=mem_selstart;
 rxgcgseq.sellength:=mem_sellength;
