@@ -1,8 +1,8 @@
 object frmOligoNotes: TfrmOligoNotes
   Left = 168
   Top = 270
-  Width = 400
-  Height = 200
+  ClientWidth = 392
+  ClientHeight = 173
   Caption = 'Oligo Notes'
   Color = clBtnFace
   Constraints.MaxHeight = 300
@@ -23,7 +23,7 @@ object frmOligoNotes: TfrmOligoNotes
     Top = 0
     Width = 392
     Height = 137
-    Align = alTop
+    Anchors = [akLeft, akTop, akRight, akBottom]
     PopupMenu = pm_mmOligoNotes
     ScrollBars = ssBoth
     TabOrder = 0

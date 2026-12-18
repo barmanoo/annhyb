@@ -1,8 +1,8 @@
 object Sequence_melting: TSequence_melting
   Left = 674
   Top = 11
-  Width = 165
-  Height = 232
+  ClientWidth = 157
+  ClientHeight = 201
   BorderStyle = bsSizeToolWin
   Caption = 'Sequence melting'
   Color = clBtnFace

@@ -5,8 +5,6 @@ object frmMain: TfrmMain
   ClientHeight = 551
   ClientWidth = 744
   Color = clBtnFace
-  Constraints.MinHeight = 360
-  Constraints.MinWidth = 720
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clBlack
   Font.Height = -13
@@ -1420,7 +1418,7 @@ object frmMain: TfrmMain
         Top = 29
         Width = 15
         Height = 368
-        Anchors = [akTop, akRight, akBottom]
+        Align = alRight
         Kind = sbVertical
         Min = 1
         PageSize = 0
@@ -1435,6 +1433,7 @@ object frmMain: TfrmMain
         Top = 447
         Width = 428
         Height = 15
+        Align = alBottom
         Max = 1000
         Min = 1
         PageSize = 0
@@ -1644,6 +1643,7 @@ object frmMain: TfrmMain
     Top = 0
     Width = 744
     Height = 42
+    AutoSize = True
     ButtonHeight = 30
     ButtonWidth = 40
     Caption = 'MainToolBar'
@@ -1979,6 +1979,7 @@ object frmMain: TfrmMain
     Height = 490
     Align = alLeft
     Caption = 'recipient_tv'
+    Constraints.MinWidth = 122
     TabOrder = 3
     ExplicitHeight = 619
     object tv: TTreeView
@@ -1987,7 +1988,6 @@ object frmMain: TfrmMain
       Width = 120
       Height = 488
       Align = alClient
-      Constraints.MinWidth = 120
       DragMode = dmAutomatic
       HideSelection = False
       Indent = 19

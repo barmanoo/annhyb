@@ -5,8 +5,6 @@ object frmStringSearch: TfrmStringSearch
   ClientHeight = 233
   ClientWidth = 442
   Color = clBtnFace
-  Constraints.MinHeight = 260
-  Constraints.MinWidth = 450
   Font.Charset = ANSI_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
@@ -25,7 +23,6 @@ object frmStringSearch: TfrmStringSearch
     Top = 0
     Width = 442
     Height = 197
-    Align = alTop
     Anchors = [akLeft, akTop, akRight, akBottom]
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
@@ -71,7 +68,7 @@ object frmStringSearch: TfrmStringSearch
     Top = 208
     Width = 143
     Height = 17
-    Anchors = [akRight, akBottom]
+    Anchors = [akLeft, akBottom]
     Caption = 'Search in both senses'
     Checked = True
     State = cbChecked

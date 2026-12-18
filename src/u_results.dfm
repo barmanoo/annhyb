@@ -1,10 +1,12 @@
 object frmResults: TfrmResults
   Left = 34
   Top = 521
-  Width = 517
-  Height = 331
+  ClientWidth = 509
+  ClientHeight = 285
   Caption = 'Results'
   Color = clWindow
+  Constraints.MinHeight = 180
+  Constraints.MinWidth = 260
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11

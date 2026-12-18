@@ -1,8 +1,8 @@
 object frmFindOrf: TfrmFindOrf
   Left = 559
   Top = 130
-  Width = 225
-  Height = 164
+  ClientWidth = 215
+  ClientHeight = 141
   BorderStyle = bsSizeToolWin
   Caption = 'Find ORF'
   Color = clBtnFace

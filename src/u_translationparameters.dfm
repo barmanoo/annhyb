@@ -1,8 +1,8 @@
 object frmTranslationParameters: TfrmTranslationParameters
   Left = 395
   Top = 438
-  Width = 197
-  Height = 267
+  ClientWidth = 191
+  ClientHeight = 243
   BorderIcons = []
   BorderStyle = bsSizeToolWin
   Caption = 'Translation options'

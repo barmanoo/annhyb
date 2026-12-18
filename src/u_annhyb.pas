@@ -585,7 +585,7 @@ type TfrmMain = class(TForm)
      procedure WMDROPFILES(var Message: TWMDROPFILES);
       message WM_DROPFILES;
 
-    { Private declarations }
+    procedure UpdateAlignmentHeader;
   public
       flag_seq_ed_valid,flagWorkspaceChanged,flag_show_oligoNotes:boolean;
       bibTm:shortstring;
@@ -2273,6 +2273,7 @@ program_dir:=ExtractFilePath(Application.ExeName);
 flag_enz_loaded:=false;
 nb_noname:=0;
 recent_projects:=tstringlist.create;
+UpdateAlignmentHeader;
 end; //application.create
 
 procedure TfrmMain.Options1Click(Sender: TObject);
@@ -4006,7 +4007,6 @@ begin
 frmMain.caption:='AnnHyb '+version;
 application.Title:='AnnHyb '+version;
 pc.ActivePage:=tabOligoList;
-pn_ma_info.Height:=26;
 
 if fileexists(profile_dir+'annhyb.ini') then
     load_init
@@ -4995,14 +4995,6 @@ with frmMain do
               end; //highlight oligo
            inc(ligne);
            end;
-
-    sbh.Top:=pn_ma_info.Height+re.Height-14;
-    sbh.Left:=re.Left+2;
-    sbh.Width:=re.Width-18;
-
-    sbv.top:=re.Top+1;
-    sbv.left:=rename.Width+split_ma.Width+re.width-16-1;
-    sbv.Height:=re.Height-18;
 
 (*    statusbar1.panels[0].text:=inttostr(sbv.Position)+'  '+
                                inttostr(sbv.Position+wv-1)+'  '+
@@ -7617,18 +7609,21 @@ end;
 
 procedure TfrmMain.FormResize(Sender: TObject);
 begin
-if (not flagClose) and (pc.activepage=tabMA) then
-   begin
-   sbh.Left:=re.Left+2;
-   affiche_al;
-   end;
+  if flagClose or (csLoading in ComponentState) then
+    Exit;
+
+  // Keep the tab contents accessible even with a wide saved navigation pane.
+  recipient_tv.Constraints.MaxWidth := Max(recipient_tv.Constraints.MinWidth,
+    ClientWidth - MulDiv(592, CurrentPPI, 96));
+  if (pc.ActivePage = tabMA) and (tv.Selected <> nil) and
+     (tv.Selected.ImageIndex = c_al) and (tv.Selected.Data <> nil) then
+    affiche_al;
 end;
 
 procedure TfrmMain.split_maMoved(Sender: TObject);
 begin
-edConsensus.Left:=re.Left;
-affiche_al;
-edConsensus.Width:=re.Width-15;
+  edConsensus.SetBounds(re.Left, edConsensus.Top, re.Width, edConsensus.Height);
+  affiche_al;
 end;
 
 procedure quicksearchOligoInMA(nma:integer);
@@ -8535,8 +8530,9 @@ end;
 
 procedure TfrmMain.mi_ProjectinformationClick(Sender: TObject);
 begin
-frmProjectDescription.lbProjectFileName.caption:=workspacename;
-frmProjectDescription.showmodal;
+  frmProjectDescription.lbProjectFileName.Caption := string(workspaceName);
+  frmProjectDescription.lbProjectFileName.Hint := frmProjectDescription.lbProjectFileName.Caption;
+  frmProjectDescription.ShowModal;
 end;
 
 procedure TfrmMain.mi_InsertSeqClick(Sender: TObject);
@@ -8700,23 +8696,30 @@ fwsc('removed MA');
 end;  //remove MA(s)
 
 
+procedure TfrmMain.UpdateAlignmentHeader;
+var
+  Expanded: Boolean;
+begin
+  Expanded := mi_Consensus.Checked;
+  Label3.Visible := Expanded;
+  edConsensus.Visible := Expanded;
+  lbHomol.Visible := Expanded;
+  edHomol.Visible := Expanded;
+  Label4.Visible := Expanded;
+  if Expanded then
+    pn_ma_info.Height := MulDiv(57, CurrentPPI, 96)
+  else
+  begin
+    edConsensus.Clear;
+    pn_ma_info.Height := MulDiv(26, CurrentPPI, 96);
+  end;
+end;
+
 procedure TfrmMain.mi_ConsensusClick(Sender: TObject);
 begin
-mi_consensus.checked:=not mi_consensus.checked;
-if not mi_consensus.checked then
-    begin
-    edConsensus.Text:='';
-    pn_ma_info.Height:=26;   //panel containing MA info
-    end
-else
-    begin
-    edConsensus.Text:=' '+copy(pAl(tv.Selected.Data)^.consensus,sbh.Position,round(re.Width/re.Font.size));
-    pn_ma_info.Height:=57;   //panel containing MA info
-    end;
-lbHomol.Visible:=mi_consensus.checked;
-edHomol.Visible:=mi_consensus.checked;
-label4.Visible:=mi_consensus.checked;
-affiche_al;
+  mi_Consensus.Checked := not mi_Consensus.Checked;
+  UpdateAlignmentHeader;
+  affiche_al;
 end;
 
 procedure TfrmMain.edHomolKeyPress(Sender: TObject; var Key: Char);

@@ -1,12 +1,10 @@
 object frmRE: TfrmRE
   Left = 294
   Top = 262
-  Width = 600
-  Height = 350
+  ClientWidth = 592
+  ClientHeight = 323
   Caption = 'Restriction analysis results'
   Color = clBtnFace
-  Constraints.MinHeight = 350
-  Constraints.MinWidth = 600
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
@@ -146,9 +144,9 @@ object frmRE: TfrmRE
   end
   object fraglist: TListBox
     Left = 299
-    Top = 205
+    Top = 228
     Width = 280
-    Height = 111
+    Height = 88
     Anchors = [akLeft, akTop, akRight, akBottom]
     Columns = 4
     ItemHeight = 13

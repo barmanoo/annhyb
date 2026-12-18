@@ -1,12 +1,10 @@
 object frmMAEdit: TfrmMAEdit
   Left = 320
   Top = 275
-  Width = 427
-  Height = 315
+  ClientWidth = 419
+  ClientHeight = 290
   Caption = 'Multiple alignment editing'
   Color = clBtnFace
-  Constraints.MinHeight = 168
-  Constraints.MinWidth = 400
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
@@ -24,7 +22,6 @@ object frmMAEdit: TfrmMAEdit
     Top = 0
     Width = 419
     Height = 239
-    Align = alTop
     Anchors = [akLeft, akTop, akRight, akBottom]
     ItemHeight = 13
     TabOrder = 0

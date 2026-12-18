@@ -27,6 +27,7 @@ uses
   Forms,
   u_annhyb in 'u_annhyb.pas' {frmMain},
   u_richtext in 'u_richtext.pas',
+  u_formlayout in 'u_formlayout.pas',
   u_aboutbox in 'u_aboutbox.pas' {frmAboutBox},
   u_options in 'u_options.pas' {frmPreferences},
   u_dimerloop in 'u_dimerloop.pas' {frmDimerLoop},
@@ -98,6 +99,13 @@ begin
   Application.CreateForm(TfrmExportSequences, frmExportSequences);
   Application.CreateForm(TfrmMAEdit, frmMAEdit);
   Application.CreateForm(TfrmExportOligo, frmExportOligo);
+
+  KeepInitialSizeAsMinimum([frmDimerLoop, frmTranslationParameters,
+    frmStringSearch, frmSequenceAttributes, frmFindOrf, frmNew, frmRE,
+    Sequence_melting, frmPrintSequence, frmSearch, frmOligoNotes,
+    frmProjectDescription, frmMAEdit]);
+  SetMinimumClientSize(frmMain, 716, 475);
+  SetMinimumClientSize(edit_seq, 260, 150);
   Application.Run;
 
   end.

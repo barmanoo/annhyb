@@ -1,8 +1,8 @@
 object frmProjectDescription: TfrmProjectDescription
   Left = 371
   Top = 161
-  Width = 493
-  Height = 290
+  ClientWidth = 485
+  ClientHeight = 265
   Caption = 'Project Description'
   Color = clBtnFace
   Font.Charset = ANSI_CHARSET
@@ -20,16 +20,20 @@ object frmProjectDescription: TfrmProjectDescription
   object lbProjectFileName: TLabel
     Left = 8
     Top = 200
-    Width = 76
+    Width = 469
     Height = 14
+    Anchors = [akLeft, akRight, akBottom]
+    AutoSize = False
     Caption = 'ProjectFileName'
+    EllipsisPosition = epPathEllipsis
+    ShowHint = True
   end
   object mm_projectDescription: TMemo
     Left = 0
     Top = 0
     Width = 485
     Height = 193
-    Align = alTop
+    Anchors = [akLeft, akTop, akRight, akBottom]
     Font.Charset = ANSI_CHARSET
     Font.Color = clWindowText
     Font.Height = -12

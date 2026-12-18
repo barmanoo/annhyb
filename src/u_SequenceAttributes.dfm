@@ -1,8 +1,8 @@
 object frmSequenceAttributes: TfrmSequenceAttributes
   Left = 344
   Top = 148
-  Width = 531
-  Height = 359
+  ClientWidth = 523
+  ClientHeight = 334
   Caption = 'Sequence Attributes'
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET

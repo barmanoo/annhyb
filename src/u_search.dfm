@@ -1,8 +1,8 @@
 object frmSearch: TfrmSearch
   Left = 415
   Top = 201
-  Width = 387
-  Height = 265
+  ClientWidth = 379
+  ClientHeight = 235
   Caption = 'Search string in header'
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET

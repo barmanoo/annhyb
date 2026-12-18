@@ -7,9 +7,7 @@ object frmFeatures: TfrmFeatures
   ClientHeight = 426
   ClientWidth = 502
   Color = clBtnFace
-  Constraints.MaxWidth = 510
   Constraints.MinHeight = 340
-  Constraints.MinWidth = 510
   Font.Charset = ANSI_CHARSET
   Font.Color = clWindowText
   Font.Height = -11

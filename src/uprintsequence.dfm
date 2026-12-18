@@ -1,8 +1,8 @@
 object frmPrintSequence: TfrmPrintSequence
   Left = 723
   Top = 32
-  Width = 244
-  Height = 292
+  ClientWidth = 236
+  ClientHeight = 265
   Caption = 'Print sequence'
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
